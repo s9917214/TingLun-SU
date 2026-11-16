@@ -1,3 +1,7 @@
+// ==================== 多語系 ====================
+// i18n.js 會在本檔之前載入；t() 把英文 UI 字串轉成目前語言（找不到就回傳英文）
+const t = s => (window.I18N ? window.I18N.t(s) : s);
+
 // ==================== 平滑滾動導航 ====================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -452,7 +456,7 @@ function addCopyBibTexFeature() {
                 // 複製到剪貼簿
                 navigator.clipboard.writeText(bibtex).then(() => {
                     const originalText = this.textContent;
-                    this.textContent = '✓ Copied!';
+                    this.textContent = '✓ ' + t('Copied!');
                     this.style.background = '#d4edda';
 
                     setTimeout(() => {
@@ -539,7 +543,7 @@ window.addEventListener('beforeprint', () => {
         const caption = wrapper.nextElementSibling;
         if (caption && caption.classList.contains('video-caption')) {
             const note = document.createElement('p');
-            note.textContent = '(Video content - see online version)';
+            note.textContent = t('(Video content - see online version)');
             note.style.fontStyle = 'italic';
             note.style.color = '#666';
             wrapper.parentNode.insertBefore(note, wrapper);
@@ -722,13 +726,14 @@ function initMobileReadMore() {
         btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'm-more';
-        btn.textContent = 'Read more';
+        btn.textContent = t('Read more');
+        btn.setAttribute('data-i18n-skip', '');
         btn.setAttribute('aria-expanded', 'false');
         btn.addEventListener('click', () => {
             const open = el.classList.contains('m-clamp');
             el.classList.toggle('m-clamp', !open);
             el.dataset.mOpen = open ? '1' : '';
-            btn.textContent = open ? 'Show less' : 'Read more';
+            btn.textContent = t(open ? 'Show less' : 'Read more');
             btn.setAttribute('aria-expanded', String(open));
         });
         el.after(btn);
@@ -761,6 +766,14 @@ function initMobileReadMore() {
 
     apply();
     mq.addEventListener('change', apply);
+
+    // 切換語言：更新按鈕文字，並重新判斷段落是否需要收合（譯文長度不同）
+    document.addEventListener('i18nchange', () => {
+        buttons.forEach((btn, el) => {
+            btn.textContent = t(el.dataset.mOpen === '1' ? 'Show less' : 'Read more');
+        });
+        apply();
+    });
 }
 
 document.addEventListener('DOMContentLoaded', initMobileReadMore);
@@ -777,7 +790,10 @@ function initMobileExpertiseAccordion() {
         const n = card.querySelectorAll('.tech-badge, .skill-item').length;
         const count = document.createElement('span');
         count.className = 'm-acc-count';
-        count.textContent = n + (n === 1 ? ' item' : ' items');
+        const setCount = () => { count.textContent = n + ' ' + t(n === 1 ? 'item' : 'items'); };
+        setCount();
+        count.setAttribute('data-i18n-skip', '');
+        document.addEventListener('i18nchange', setCount);
         count.hidden = true;
         title.appendChild(count);
 
@@ -885,7 +901,8 @@ function initSectionRuler() {
 
     const ruler = document.createElement('div');
     ruler.className = 'section-ruler';
-    ruler.setAttribute('aria-label', 'Section progress');
+    ruler.setAttribute('aria-label', t('Section progress'));
+    ruler.setAttribute('data-i18n-skip', '');
     ruler.style.setProperty('--n-1', sections.length - 1);
 
     const track = document.createElement('div');
@@ -895,13 +912,22 @@ function initSectionRuler() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'sr-label';
-        btn.textContent = names[section.id] || section.id;
+        btn.textContent = t(names[section.id] || section.id);
         btn.style.left = `calc(var(--sp) * ${i})`;
         btn.addEventListener('click', () => {
             section.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         track.appendChild(btn);
         return btn;
+    });
+
+    document.addEventListener('i18nchange', () => {
+        ruler.setAttribute('aria-label', t('Section progress'));
+        labels.forEach((btn, i) => {
+            const id = sections[i].id;
+            btn.textContent = t(names[id] || id);
+        });
+        queueMeasure(); // 譯文長度不同，章節位置會變
     });
 
     const pointer = document.createElement('span');
@@ -1302,6 +1328,8 @@ function initRulerParticles() {
     resize();
     schedule();
     window.addEventListener('resize', () => { resize(); schedule(); });
+    // 換語言後選單文字寬度改變，連線要重新對準
+    document.addEventListener('i18nchange', () => { resize(); tx = null; schedule(); });
     window.addEventListener('scroll', schedule, { passive: true });
     document.addEventListener('visibilitychange', schedule);
     desktop.addEventListener('change', () => { resize(); tx = null; schedule(); frame(); });

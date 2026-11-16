@@ -1,119 +1,136 @@
-# Ting-Lun Su - Academic Portfolio
+# Ting-Lun Su (蘇挺綸) — Academic Portfolio
 
-This is Ting-Lun Su's academic portfolio website, showcasing research achievements in intelligent manufacturing, AI robotics, and industry-academia collaboration.
+**English** · [繁體中文](README.zh-TW.md) · [Deutsch](README.de.md)
+
+🌐 **Live site:** <https://s9917214.github.io/TingLun-SU/> — available in English, 繁體中文 and Deutsch
+(`?lang=en` · `?lang=zh` · `?lang=de`)
+
+Academic portfolio of Ting-Lun Su, showcasing research in AI-driven robotics, intelligent manufacturing, LLM applications and industry-academia collaboration. Built for graduate school (Master's) applications and academic exchange.
 
 ## 📖 About This Website
 
-This website adopts a professional research institute design style (inspired by Max Planck Institute), specifically crafted for graduate school applications and academic exchanges. The website comprehensively documents the research journey from undergraduate studies to present, featuring 6 industry-academia collaborative projects, 5 academic publications, 2 patents, and over 15 competition awards.
+The site follows a research-institute design language (inspired by the Max Planck Institute) and documents the research path from undergraduate studies to today:
 
-### 🎯 Website Features
+| | |
+|---|---|
+| Industry-academia projects | **6** |
+| Publications | **6** (3 journal articles, 3 conference papers) |
+| Granted patents | **2** |
+| Awards & honors | **19+** |
 
-- **Professional Research Institute Design** - Scientific grayscale color scheme, refined typography, academic standards compliant
-- **Video Demonstration System** - Integrated YouTube videos showcasing actual research outcomes
-- **Fully Responsive Design** - Supports desktop, tablet, mobile, and various devices
-- **Print-Friendly** - Can be directly printed as a complete portfolio document
-- **Multilingual Ready** - Pre-configured internationalization architecture for future expansion
+### 🎯 Features
+
+- **Trilingual (EN / 中文 / DE)** — language switcher in the navigation bar; the choice is remembered and can be linked with `?lang=`
+- **Research-institute design** — restrained grayscale palette, refined typography
+- **Video demonstrations** — lazy-loaded YouTube embeds for each project
+- **Fully responsive** — desktop, tablet and mobile (collapsible long text on phones)
+- **Print-friendly** — prints as a clean portfolio document
+- **SEO & accessibility** — JSON-LD structured data, `hreflang` alternates, skip link, ARIA labels, keyboard navigation
 
 ## 🔬 Research Areas
 
-The main research directions showcased on the website include:
-
 ### AI-Driven Robotics & Intelligent Manufacturing
-- Visual Measurement Inspection Station Development (Integrating LLM & MCP Protocol)
-- Smart CNC Flexible Manufacturing Factory (20 CNC machines, 10 robotic arms)
-- Automated Robotic Arm Forging Spraying System (Ant Colony Optimization path planning)
+- Visual measurement inspection station with LLM & MCP integration
+- Smart CNC flexible manufacturing factory (20 CNC machines, 10 robotic arms)
+- Automated robotic forging spraying with ant colony + Bayesian optimization path planning
 
 ### Large Language Model Applications
-- LLM Integration & MCP (Model Context Protocol) Applications
-- Generative AI Navigation Assistance System
-- Hybrid Model Architecture Optimization (33.9% Token Cost Reduction)
+- LLM + Model Context Protocol (MCP) decision support for production lines
+- Generative AI navigation assistance system
+- Hybrid model architecture (33.9% token cost reduction)
 
 ### Computer Vision & Quality Engineering
-- AI Visual Detection System (YOLO Architecture)
-- CNC Chip Entanglement Automatic Detection
-- 3D Vision-Guided Random Bin Picking System
+- YOLO-based CNC chip entanglement detection
+- 3D vision-guided random bin picking (LIEBHERR LHRobotics.Vision)
 
 ## 📊 Website Structure
 
-### Main Sections
+1. **Overview** — profile, research interests, academic objective, key statistics
+2. **Awards & Honors** — competition awards by year (2020 – 2026)
+3. **Research Projects** — 6 industry-academia projects with video demonstrations
+4. **Publications** — 6 journal and conference papers
+5. **Special Experiences** — Germany Industry 4.0 field trip, exchange in Japan, international scholar hosting
+6. **Patents** — 2 granted Taiwanese patents
+7. **Technical Expertise** — skills, tools and certifications
+8. **Laboratory** — I.M.A.C.T laboratory and digital-twin demonstration
+9. **Contact** — contact channels and research statement
 
-1. **Overview** - Researcher profile, research interests, statistics
-2. **Awards & Honors** - Competition awards organized by year
-3. **Research Projects** - Detailed introduction to 6 industry-academia projects (with video demonstrations)
-4. **Publications** - 5 journal and conference papers
-5. **Patents** - 2 granted patents
-6. **Technical Expertise** - Technical skills and certifications
-7. **Laboratory** - Laboratory environment introduction
-8. **Special Experiences** - International scholar hosting and exchange experiences
-9. **Contact** - Contact information and research statement
+## 🏆 Highlights
 
-## 🏆 Research Highlights
+### Industrial Results
+- **Visual inspection system** — 52.3% shorter single-part inspection time, 22.7% lower defect rate
+- **Smart CNC factory** — 80% manpower reduction, in mass production since December 2024
+- **Forging spraying system** — 27% higher production efficiency, 91% fewer forging defects (65 PPM)
 
-### Industrial Implementation Results
-- **Visual Inspection System** - 52.3% reduction in single-part inspection time, 22.7% defect rate reduction
-- **Smart Factory Project** - 80% manpower reduction, entered mass production in December 2024
-- **Forging Spraying System** - 27% production efficiency improvement, 91% forging quality enhancement (65 PPM)
+### Publications
+- **SCI Q2 journal** — *The International Journal of Advanced Manufacturing Technology* (IF 3.4), 2025
+- **Journal of Industrial Mechatronics** (ITRI) — LLM + multi-source manufacturing data for precision machining, 2026
+- **Journal of Automation Intelligence and Robotics** (TAIROA), 2024
+- **Conference papers** — CSMMT 2024, ILT 2023, GTEA 2023
 
-### Academic Publications
-- **Q2 International Journal Paper** - The International Journal of Advanced Manufacturing Technology (IF: 3.4)
-- **TAIROA Journal Paper** - Journal of Automation Intelligence and Robotics
-- **Multiple Conference Papers** - CSMMT, ILT, GTEA
+### Awards (selection)
+- **MECA Cup Global Finals 2026** (Mitsubishi Electric, Japan) — Judge's Special Award
+- **2nd Mitsubishi Electric Smart Automation Innovation Practice Competition** — First Place (2026)
+- **13th Intelligent Automation Equipment Invention Awards** — First Place (2024)
+- **TSPE Precision Engineering Award** — Third Place (2024), Honorable Mention (2025)
 
 ### Intellectual Property
-- **Invention Patent** TW I-891383 - Mushroom Stem Cutting Machine (Granted May 2025)
-- **Utility Model Patent** TW M-659734 - Mushroom Stem Cutting Machine (Granted August 2024)
+- **Invention patent** TW I-891383 — Mushroom Stem Cutting Machine (granted May 2025)
+- **Utility model patent** TW M-659734 — Mushroom Stem Cutting Machine (granted August 2024)
 - Commercialized and adopted by 3 farms
 
-## 🛠 Technology Stack
+## 🌐 International Experience
 
-### Core Technologies
-- **AI/ML** - YOLO, Ant Colony Optimization, Bayesian Optimization, LLM Integration
-- **Robotics Technology** - Robotic Arm Control, 3D Vision Guidance, Path Planning
-- **Industrial Automation** - CNC Systems, PLC Control, Factory Automation, AIoT
-- **Programming Languages** - Python, C#/C++, Matlab, PLC Programming
+- **Germany Industry 4.0 Adventure** (October 2026, 17 days) — Youth Overseas Dream Fund delegation; Fraunhofer IPA, TRUMPF, Motek / EFX 2026, de:hub Stuttgart, Startup Autobahn
+- **Suwa University of Science, Japan** — Sakura Science Program exchange
+- **International scholar hosting** — Prof. Petr Sittner (Czech Republic), Prof. Hoang An Quoc (Vietnam)
 
-### Development Tools
-- **Design & Simulation** - SolidWorks, Mold Design, Plastic Injection Analysis
-- **Control Systems** - PLC, CNC Communication, Robot Control
-- **Vision Systems** - Computer Vision, Image Processing, Deep Learning
+## 🛠 Technical Expertise
 
-## 🌐 International Collaboration
+- **AI / ML** — YOLO, computer vision, LLM integration, MCP
+- **Optimization** — ant colony, Bayesian optimization, genetic algorithms, path planning
+- **Industrial automation** — CNC, PLC, robotic arms, factory automation, IoT / AIoT
+- **Programming** — Python, C# / C++, Matlab, PLC programming
+- **Design & simulation** — SolidWorks, mold design, plastic injection analysis
+- **Certifications** — AI Application Planner (iPAS), Photovoltaic Installation Class B, Industrial Wiring Class C, Commercial Wiring Class C, TOEIC 660
+- **Languages** — Chinese (native), English (proficient), German (A1, learning)
 
-### International Scholar Hosting
-- **Czech Scholar** - Professor Petr Sittner (9-day on-campus itinerary)
-- **Vietnamese Scholar** - Professor Hoang An Quoc (4-day on-campus itinerary)
+## 🌍 Languages / Translations
 
-### Overseas Exchange Experience
-- **Suwa University of Science, Japan** - Academic exchange with Vice President/Professor Masahide Oshima
-- **SAKURA SCIENCE** - Member of Japan Science and Technology Agency program
+The page is written once in English; Chinese and German are applied in the browser.
 
-## 📜 Certifications & Qualifications
+| File | Purpose |
+|---|---|
+| `index.html` | All content, in English (source of truth) |
+| `i18n.js` | Language detection, switcher, and DOM translation |
+| `locales/zh.js` | 繁體中文 dictionary |
+| `locales/de.js` | Deutsch dictionary |
 
-- AI Application Planner (iPAS)
-- Industrial Wiring Class B
-- Photovoltaic Installation Class B
-- Commercial Wiring Class C
-- TOEIC 660
+- **How a language is chosen:** `?lang=` in the URL → the visitor's last choice → browser language → English.
+- **Dictionaries are keyed by the English text** of an element. A translation may contain inline HTML (`<strong>`, `<em>`, `<a>`).
+- **Editing English text:** if you change a sentence in `index.html`, update the same key in `locales/zh.js` and `locales/de.js`. Until you do, that sentence simply stays in English in the other languages — nothing breaks.
+- **Not translated on purpose:** elements with `translate="no"` (paper titles, author lists, venues, name) so citations stay exact.
+- **Text created by JavaScript** uses `I18N.t('English text')` and re-renders on the `i18nchange` event.
 
-## 🎓 Academic Goals
+## 💻 Technical Implementation
 
-Pursuing a Master's degree in Mechanical Engineering/Automation Engineering to advance research in AI-driven robotics, intelligent manufacturing systems, and the integration of LLM applications with industrial automation.
+- **Frontend** — HTML5, CSS3, vanilla JavaScript (ES6+), no dependencies
+- **Patterns** — BEM-like CSS naming, CSS custom properties, Intersection Observer animations
+- **Deployment** — GitHub Pages, no build step
 
-## 💻 Website Technical Implementation
+```bash
+# Run locally
+python -m http.server 8000
+# then open http://localhost:8000  (or http://localhost:8000/?lang=de)
+```
 
-This website adopts a pure static architecture:
-- **Frontend Technologies** - HTML5, CSS3, Vanilla JavaScript (ES6+)
-- **Design Patterns** - BEM-like CSS naming, CSS custom properties
-- **Animation Effects** - Intersection Observer API, CSS transitions
-- **Deployment Platform** - GitHub Pages
-- **No Build Process** - Ready to use out of the box, no compilation required
+## 📞 Contact
 
-## 📞 Contact Information
-
-- **Email** - s9917214@gmail.com
-- **ORCID** - [0009-0008-8028-896X](https://orcid.org/0009-0008-8028-896X)
-- **Location** - Taichung, Taiwan
-- **Institution** - National Chin-Yi University of Technology
+- **Email** — s9917214@gmail.com
+- **ORCID** — [0009-0008-8028-896X](https://orcid.org/0009-0008-8028-896X)
+- **LinkedIn** — [tinglun-su](https://www.linkedin.com/in/tinglun-su)
+- **Location** — Taichung, Taiwan
+- **Institution** — National Chin-Yi University of Technology
 
 ## © Copyright
 
@@ -125,4 +142,4 @@ All content in this repository (code, text, images, documents, and design) may n
 
 > "Bridging AI innovation with industrial reality through intelligent automation and collaborative research."
 
-**Last Updated** - January 2025
+**Last updated** — November 2026

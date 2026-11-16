@@ -2362,7 +2362,7 @@ p.with-mark {
     }
 
     .exchange-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .exchange-photo {
@@ -2393,7 +2393,7 @@ p.with-mark {
     }
 
     .exchange-card.reversed {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .exchange-card.reversed .exchange-info {
@@ -3930,5 +3930,121 @@ section[id] {
 
     .overview-sidebar {
         align-self: start;
+    }
+}
+
+/* ==================== 語言切換 EN / 中文 / DE ==================== */
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    margin-left: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-primary);
+    flex-shrink: 0;
+}
+
+.lang-switch button {
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-switch button:hover {
+    color: var(--color-primary);
+}
+
+.lang-switch button.active {
+    background: var(--color-primary);
+    color: var(--text-inverse);
+}
+
+.lang-switch button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+/* 德文選單字較長：中等寬度時縮小間距，避免換行 */
+@media (min-width: 769px) and (max-width: 1180px) {
+    .nav-menu {
+        gap: 1.1rem;
+    }
+
+    html[lang="de"] .nav-menu a {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .lang-switch {
+        margin-left: auto;
+        margin-right: var(--spacing-sm);
+    }
+}
+
+@media print {
+    .lang-switch {
+        display: none;
+    }
+}
+
+/* 中文字型：加入繁體中文字體備援 */
+html[lang="zh-Hant"] {
+    --font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    --font-heading: Georgia, "Times New Roman", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+
+html[lang="zh-Hant"] .brand-title {
+    letter-spacing: 2px;
+}
+
+/* 德文長複合字：允許自動斷字 */
+html[lang="de"] body {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+}
+
+html[lang="de"] .nav-menu,
+html[lang="de"] .lang-switch,
+html[lang="de"] .sr-label {
+    -webkit-hyphens: manual;
+    hyphens: manual;
+}
+
+/* 德文統計標籤較長：允許換行，避免互相重疊 */
+html[lang="de"] .stat-data {
+    min-width: 0;
+}
+
+html[lang="de"] .stat-label {
+    white-space: normal;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    font-size: 0.8rem;
+}
+
+html[lang="de"] .stat-item {
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    html[lang="de"] .stat-label {
+        font-size: 0.66rem;
+    }
+
+    html[lang="de"] .exchange-info,
+    html[lang="de"] .exchange-column {
+        overflow-wrap: break-word;
     }
 }

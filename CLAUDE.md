@@ -140,9 +140,18 @@ GitHub Pages deployment:
 
 No build or compilation step required - all files are production-ready.
 
+## Internationalization (EN / 繁體中文 / DE)
+- English in `index.html` is the source of truth; `i18n.js` translates the DOM at runtime using `locales/zh.js` and `locales/de.js` (loaded on demand).
+- Dictionaries are keyed by an element's whitespace-collapsed English `textContent`; values may contain inline HTML. Attributes `alt`, `title`, `aria-label`, `placeholder` are translated the same way.
+- **When you change English text in `index.html`, update the matching key in both locale files** (otherwise that element silently stays English).
+- `translate="no"` / `data-i18n-skip` exclude an element and its subtree (used for paper titles, authors, venues, name). `data-i18n-skip-attrs` excludes only attributes.
+- JS-generated text: use `t('English')` (defined at top of `script.js`) and re-render on the `i18nchange` event fired on `document`.
+- Language order: `?lang=` → `localStorage.lang` → browser language → `en` (inline script in `<head>` decides early and hides the body until translated).
+
 ## File Dependencies
 - `index.html` → `style.css` (stylesheet link)
-- `index.html` → `script.js` (script tag at end of body)
+- `index.html` → `i18n.js` → `script.js` (script tags at end of body, in that order)
+- `i18n.js` → `locales/zh.js`, `locales/de.js` (injected when that language is selected)
 - Video files (if using local videos) → `videos/` directory
 - Optional: `papers/` directory for PDF downloads
 

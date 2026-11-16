@@ -9,6 +9,32 @@
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#2c3e50">
     <link rel="canonical" href="https://s9917214.github.io/TingLun-SU/">
+    <link rel="alternate" hreflang="en" href="https://s9917214.github.io/TingLun-SU/?lang=en">
+    <link rel="alternate" hreflang="zh-Hant" href="https://s9917214.github.io/TingLun-SU/?lang=zh">
+    <link rel="alternate" hreflang="de" href="https://s9917214.github.io/TingLun-SU/?lang=de">
+    <link rel="alternate" hreflang="x-default" href="https://s9917214.github.io/TingLun-SU/">
+    <!-- Language: decide early so a non-English page is hidden until translated (no flash of English) -->
+    <script>
+      (function () {
+        var supported = ['en', 'zh', 'de'], lang = null;
+        try { lang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+        if (supported.indexOf(lang) < 0) { try { lang = localStorage.getItem('lang'); } catch (e) {} }
+        if (supported.indexOf(lang) < 0) {
+          var prefs = navigator.languages || [navigator.language || 'en'];
+          lang = 'en';
+          for (var i = 0; i < prefs.length; i++) {
+            var p = String(prefs[i]).toLowerCase().slice(0, 2);
+            if (supported.indexOf(p) >= 0) { lang = p; break; }
+          }
+        }
+        window.__initialLang = lang;
+        if (lang !== 'en') {
+          document.documentElement.classList.add('i18n-loading');
+          setTimeout(function () { document.documentElement.classList.remove('i18n-loading'); }, 2500);
+        }
+      })();
+    </script>
+    <style>.i18n-loading body { visibility: hidden; }</style>
     <title>蘇挺綸 Ting-Lun Su | Academic Research Portfolio</title>
 
     <!-- Third-party origins used by this page -->
@@ -390,7 +416,7 @@
         <div class="container">
             <div class="nav-content">
                 <div class="nav-brand">
-                    <span class="brand-name">Ting-Lun Su</span>
+                    <span class="brand-name" translate="no">Ting-Lun Su</span>
                     <span class="brand-title">Research Portfolio</span>
                 </div>
                 <ul class="nav-menu">
@@ -403,6 +429,11 @@
                     <li><a href="#laboratory">Laboratory</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
+                <div class="lang-switch" role="group" aria-label="Language" translate="no">
+                    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+                    <button type="button" data-lang="zh" lang="zh-Hant" aria-label="繁體中文">中文</button>
+                    <button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+                </div>
                 <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
                     <span></span>
                     <span></span>
@@ -420,7 +451,7 @@
                     <div class="hero-head">
                         <img src="images/profile.jpg" alt="" class="hero-avatar" width="72" height="72" aria-hidden="true">
                         <div class="hero-title">
-                            <h1 class="researcher-name">Ting-Lun Su <span class="name-en" lang="zh-Hant">蘇挺綸</span></h1>
+                            <h1 class="researcher-name" translate="no">Ting-Lun Su <span class="name-en" lang="zh-Hant">蘇挺綸</span></h1>
                             <div class="researcher-tag">
                                 <span class="tag-degree" title="Bachelor of Engineering">B.E.</span>
                                 <span class="tag-field">Intelligent Automation Engineering</span>
@@ -1279,9 +1310,9 @@
                             <span class="badge badge-q2">Q2</span>
                             <span class="badge badge-if">IF: 3.4</span>
                         </div>
-                        <h3 class="pub-title">Automated Spray Path Planning Based on Bayesian Optimization and Ant Colony Optimization</h3>
-                        <p class="pub-authors">Ta-Jen Peng, Peng-Jen Chen, <strong>Ting-Lun Su</strong>, & Chung-Chieh Lin</p>
-                        <p class="pub-venue"><em>The International Journal of Advanced Manufacturing Technology</em>, Springer, Vol. 139, pp. 5491–5509, August 2025</p>
+                        <h3 class="pub-title" translate="no">Automated Spray Path Planning Based on Bayesian Optimization and Ant Colony Optimization</h3>
+                        <p class="pub-authors" translate="no">Ta-Jen Peng, Peng-Jen Chen, <strong>Ting-Lun Su</strong>, & Chung-Chieh Lin</p>
+                        <p class="pub-venue" translate="no"><em>The International Journal of Advanced Manufacturing Technology</em>, Springer, Vol. 139, pp. 5491–5509, August 2025</p>
                         <p class="pub-abstract">This paper presents a novel automated spray path planning method combining Bayesian optimization with ant colony optimization for robotic forging applications. The proposed approach achieves significant improvements in production throughput (27%), defect reduction (91%), and cost savings (21%) while maintaining high trajectory accuracy (97.3%). The system enables flexible manufacturing line switching with substantially reduced setup time.</p>
 
                         <div class="pub-metrics">
@@ -1315,10 +1346,10 @@
                             <span class="badge badge-journal">Journal Article</span>
                             <span class="badge badge-if">ITRI</span>
                         </div>
-                        <h3 class="pub-title">Integrating Large Language Models and Multi-Source Manufacturing Data for Production Monitoring, Quality Early Warning, and Decision Support in Precision Machining</h3>
-                        <p class="pub-title-zh" lang="zh-Hant">融合大型語言模型與多源製造資料之精密加工監控、品質預警與產線決策支援</p>
-                        <p class="pub-authors"><strong>Ting-Lun Su</strong>, Shao-Wei Wang, Mei-Ling Huang, & Ta-Jen Peng</p>
-                        <p class="pub-venue"><em>Journal of Industrial Mechatronics (機械工業雜誌)</em>, Industrial Technology Research Institute (ITRI), Vol. 524, Special Issue on Smart Precision Machine Technology, November 2026</p>
+                        <h3 class="pub-title" translate="no">Integrating Large Language Models and Multi-Source Manufacturing Data for Production Monitoring, Quality Early Warning, and Decision Support in Precision Machining</h3>
+                        <p class="pub-title-zh" lang="zh-Hant" translate="no">融合大型語言模型與多源製造資料之精密加工監控、品質預警與產線決策支援</p>
+                        <p class="pub-authors" translate="no"><strong>Ting-Lun Su</strong>, Shao-Wei Wang, Mei-Ling Huang, & Ta-Jen Peng</p>
+                        <p class="pub-venue" translate="no"><em>Journal of Industrial Mechatronics (機械工業雜誌)</em>, Industrial Technology Research Institute (ITRI), Vol. 524, Special Issue on Smart Precision Machine Technology, November 2026</p>
                         <p class="pub-abstract">This work presents an LLM-driven production control room that unifies fragmented machine, MES, and quality data into a single decision support system accessible through natural language. Validated over six months of real production, the system identified a 23.5% spindle-load discrepancy between machines running the same program while all measured parts remained within tolerance, demonstrating a shift in quality management from post-process defect detection to in-process early warning.</p>
 
                         <div class="pub-metrics">
@@ -1359,9 +1390,9 @@
                             <span class="badge badge-journal">Journal Article</span>
                             <span class="badge badge-if">TAIROA</span>
                         </div>
-                        <h3 class="pub-title">Optimization of Automated Forging Release Agent Spray Path Based on Ant Colony Algorithm</h3>
-                        <p class="pub-authors">Ta-Jen Peng, Peng-Jen Chen, <strong>Ting-Lun Su</strong>, & Chung-Chieh Lin</p>
-                        <p class="pub-venue"><em>Journal of Automation Intelligence and Robotics</em>, Taiwan Automation Intelligence and Robotics Association (TAIROA), No. 51, pp. 114–120, December 2024</p>
+                        <h3 class="pub-title" translate="no">Optimization of Automated Forging Release Agent Spray Path Based on Ant Colony Algorithm</h3>
+                        <p class="pub-authors" translate="no">Ta-Jen Peng, Peng-Jen Chen, <strong>Ting-Lun Su</strong>, & Chung-Chieh Lin</p>
+                        <p class="pub-venue" translate="no"><em>Journal of Automation Intelligence and Robotics</em>, Taiwan Automation Intelligence and Robotics Association (TAIROA), No. 51, pp. 114–120, December 2024</p>
                         <p class="pub-abstract">This research focuses on applying ant colony optimization algorithms to automated forging spray path planning. The developed system demonstrates substantial improvements in manufacturing efficiency and quality control, with practical implementation across multiple production lines. The work bridges theoretical optimization techniques with industrial applications in intelligent automation.</p>
 
                         <div class="pub-metrics">
@@ -1395,9 +1426,9 @@
                             <span class="badge badge-conference">Conference Paper</span>
                             <span class="badge badge-if">CSMMT 2024</span>
                         </div>
-                        <h3 class="pub-title">Green Machining Optimization and Burr Treatment in Mill-Turn Operations</h3>
-                        <p class="pub-authors">Ze-Lin Sun, Tzyy-Shiun Liaw, Ching-Li Liu, <strong>Ting-Lun Su</strong>, Cheng-Chi Wang, & Ta-Jen Peng</p>
-                        <p class="pub-venue"><em>27th Annual Meeting of the Chinese Society of Mechanism and Machine Theory</em>, Abstract No. 039, November 2024</p>
+                        <h3 class="pub-title" translate="no">Green Machining Optimization and Burr Treatment in Mill-Turn Operations</h3>
+                        <p class="pub-authors" translate="no">Ze-Lin Sun, Tzyy-Shiun Liaw, Ching-Li Liu, <strong>Ting-Lun Su</strong>, Cheng-Chi Wang, & Ta-Jen Peng</p>
+                        <p class="pub-venue" translate="no"><em>27th Annual Meeting of the Chinese Society of Mechanism and Machine Theory</em>, Abstract No. 039, November 2024</p>
                         <p class="pub-abstract">This conference paper presents innovative approaches to green machining optimization with focus on burr treatment in mill-turn operations. The research contributes to sustainable manufacturing practices by reducing material waste and improving machining efficiency through intelligent process optimization.</p>
 
                         <div class="pub-metrics">
@@ -1430,9 +1461,9 @@
                             <span class="badge badge-conference">Conference Paper</span>
                             <span class="badge badge-if">ILT 2023</span>
                         </div>
-                        <h3 class="pub-title">Development of a Contactless AIoT Smart Data Management Hybrid Vending System</h3>
-                        <p class="pub-authors"><strong>Ting-Lun Su</strong>, Cheng-Hao Du, & Chia-Hung Lai</p>
-                        <p class="pub-venue"><em>The 17th Intelligent Living Technology Conference</em>, Paper No. 3C009, June 2023</p>
+                        <h3 class="pub-title" translate="no">Development of a Contactless AIoT Smart Data Management Hybrid Vending System</h3>
+                        <p class="pub-authors" translate="no"><strong>Ting-Lun Su</strong>, Cheng-Hao Du, & Chia-Hung Lai</p>
+                        <p class="pub-venue" translate="no"><em>The 17th Intelligent Living Technology Conference</em>, Paper No. 3C009, June 2023</p>
                         <p class="pub-abstract">This work presents an innovative AIoT-based smart vending system featuring contactless operation and intelligent data management. The hybrid system integrates artificial intelligence, Internet of Things, and cloud computing technologies to enhance user experience and operational efficiency in modern retail environments.</p>
 
                         <div class="pub-metrics">
@@ -1465,9 +1496,9 @@
                             <span class="badge badge-conference">Conference Paper</span>
                             <span class="badge badge-if">GTEA 2023</span>
                         </div>
-                        <h3 class="pub-title">The Function Analysis of Green Electric Automatic Weeder</h3>
-                        <p class="pub-authors"><strong>Ting-Lun Su</strong>, Qing-Li Liu, Yuan-Han Lin, & Chia-Hung Lai</p>
-                        <p class="pub-venue"><em>Conference on Green Technology Engineering and Applications</em>, Paper No. GEES012, pp. 214, May 2023</p>
+                        <h3 class="pub-title" translate="no">The Function Analysis of Green Electric Automatic Weeder</h3>
+                        <p class="pub-authors" translate="no"><strong>Ting-Lun Su</strong>, Qing-Li Liu, Yuan-Han Lin, & Chia-Hung Lai</p>
+                        <p class="pub-venue" translate="no"><em>Conference on Green Technology Engineering and Applications</em>, Paper No. GEES012, pp. 214, May 2023</p>
                         <p class="pub-abstract">This research analyzes the functionality of an environmentally-friendly electric automatic weeding system designed for sustainable agriculture. The study evaluates mechanical design, control systems, and operational efficiency, contributing to green technology applications in modern farming practices.</p>
 
                         <div class="pub-metrics">
@@ -1612,7 +1643,7 @@
                         <div class="scholar-info">
                             <h4 class="scholar-name">Petr Sittner</h4>
                             <p class="scholar-title with-mark"><img class="line-mark flag" src="images/scholars/flag_czech_republic.svg" alt="" loading="lazy">Czech Republic Professor</p>
-                            <p class="scholar-affiliation">Hosting scholars' 9-day on-campus itinerary</p>
+                            <p class="scholar-affiliation">Responsible for their 9-day academic itinerary and guided visits in Taiwan</p>
                         </div>
                     </article>
 
@@ -1623,7 +1654,7 @@
                         <div class="scholar-info">
                             <h4 class="scholar-name">Hoang An Quoc</h4>
                             <p class="scholar-title with-mark"><img class="line-mark flag" src="images/scholars/flag_vietnam.svg" alt="" loading="lazy">Vietnam Professor</p>
-                            <p class="scholar-affiliation">Hosting scholars' 4-day on-campus itinerary</p>
+                            <p class="scholar-affiliation">Responsible for their 4-day academic itinerary and guided visits in Taiwan</p>
                         </div>
                     </article>
                 </div>
@@ -1937,29 +1968,36 @@
         </div>
     </footer>
 
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const expandButtons = document.querySelectorAll('.btn-expand-details');
+            const t = s => (window.I18N ? I18N.t(s) : s);
+
+            function setLabel(button) {
+                const project = button.closest('.research-project');
+                const textSpan = button.querySelector('.btn-text');
+                if (!project || !textSpan) return;
+                const isExpanded = project.classList.contains('details-expanded');
+                textSpan.textContent = t(isExpanded ? 'Show Less' : 'Show More Details');
+                button.setAttribute('aria-expanded', String(isExpanded));
+                button.setAttribute('aria-label', t(isExpanded ? 'Collapse project details' : 'Expand project details'));
+            }
 
             expandButtons.forEach(button => {
+                button.querySelector('.btn-text')?.setAttribute('data-i18n-skip', '');
+                button.setAttribute('data-i18n-skip-attrs', '');
+                setLabel(button);
                 button.addEventListener('click', function() {
                     const project = this.closest('.research-project');
                     if (!project) return;
-
                     project.classList.toggle('details-expanded');
-
-                    // Update button text
-                    const textSpan = this.querySelector('.btn-text');
-                    const isExpanded = project.classList.contains('details-expanded');
-
-                    if (isExpanded) {
-                        textSpan.textContent = 'Show Less';
-                    } else {
-                        textSpan.textContent = 'Show More Details';
-                    }
+                    setLabel(this);
                 });
             });
+
+            document.addEventListener('i18nchange', () => expandButtons.forEach(setLabel));
         });
     </script>
 </body>
