@@ -4124,3 +4124,37 @@ html[lang="de"] .stat-item {
         object-fit: contain;
     }
 }
+
+/* Germany card on phones: admission letter beside the info instead of above it */
+@media (max-width: 768px) {
+    .exchange-card.reversed {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+    }
+    .exchange-card.reversed .exchange-info {
+        order: 1;
+        padding-right: var(--spacing-xs);
+    }
+    .exchange-card.reversed .exchange-photo-single {
+        order: 2;
+        align-self: start;
+        height: auto;
+        min-height: 0;
+        padding: var(--spacing-md) var(--spacing-sm) var(--spacing-sm) 0;
+        background: none;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .exchange-card.reversed .exchange-photo-single img {
+        max-height: none;
+        width: 100%;
+        height: auto;
+    }
+    .exchange-card.reversed .exchange-status-badge {
+        position: static;
+        order: -1;
+        align-self: flex-end;
+        font-size: 0.68rem;
+        padding: 3px 9px;
+        animation: none;
+    }
+}
