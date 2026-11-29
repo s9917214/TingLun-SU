@@ -241,14 +241,15 @@ function onPlayerReady(event) {
     const player = event.target;
     const playerWrapper = player.getIframe().closest('.video-wrapper');
 
-    // 設定預設播放速度為 2x
-    player.setPlaybackRate(2);
+    // 預設播放速度 2x；可在 .video-wrapper 加 data-default-speed 覆寫
+    const defaultSpeed = parseFloat(playerWrapper.dataset.defaultSpeed) || 2;
+    player.setPlaybackRate(defaultSpeed);
 
     // 建立速度控制按鈕
     const speedButton = document.createElement('div');
     speedButton.className = 'speed-button';
-    speedButton.textContent = '2x';
-    speedButton.dataset.currentSpeed = '2';
+    speedButton.textContent = defaultSpeed + 'x';
+    speedButton.dataset.currentSpeed = String(defaultSpeed);
     playerWrapper.appendChild(speedButton);
 
     // 速度選項

@@ -4048,3 +4048,79 @@ html[lang="de"] .stat-item {
         overflow-wrap: break-word;
     }
 }
+
+/* ==================== Field Report video (Germany) ==================== */
+/* Same video-left / text-right layout as the research project cards. */
+.column-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--spacing-xl);
+    align-items: start;
+    padding-bottom: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.column-feature .video-wrapper {
+    box-shadow: var(--shadow-sm);
+}
+
+.column-feature .video-caption {
+    margin-top: 0.7rem;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--color-accent);
+    font-size: 0.8rem;
+    font-style: normal;
+    line-height: 1.55;
+}
+
+.column-feature .column-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+}
+
+.column-feature .column-text {
+    max-width: none;
+}
+
+@media (max-width: 1024px) {
+    .column-feature {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--spacing-md);
+    }
+}
+
+/* Visit list on phones: tidy 2-column grid with fixed logo slots */
+@media (max-width: 768px) {
+    .column-visits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        margin: var(--spacing-sm) 0 var(--spacing-md);
+    }
+    .column-visits li {
+        display: grid;
+        grid-template-columns: 46px minmax(0, 1fr);
+        align-items: center;
+        gap: 7px;
+        min-height: 40px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        font-size: 0.7rem;
+        line-height: 1.3;
+    }
+    .column-visits li.no-logo {
+        order: 1;
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        padding: 6px 10px;
+        text-align: center;
+    }
+    .visit-logo {
+        width: 46px;
+        height: 22px;
+        max-width: none;
+        object-fit: contain;
+    }
+}

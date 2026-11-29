@@ -218,6 +218,7 @@ window.I18N_LOCALES.de = {
   "Ministry of Education Youth Development Administration Admission Letter": "Zulassungsschreiben der Jugendbehörde des taiwanischen Bildungsministeriums",
   "Field Report": "Erfahrungsbericht",
   "Seventeen Days Inside German Industry 4.0": "Siebzehn Tage in der deutschen Industrie 4.0",
+  "Video: Seventeen days in Frankfurt and Stuttgart, filmed during the delegation.": "Video: Siebzehn Tage in Frankfurt und Stuttgart, gefilmt während der Delegationsreise.",
   "Frankfurt & Stuttgart · Delegation returned 20 October 2026": "Frankfurt und Stuttgart · Rückkehr der Delegation am 20. Oktober 2026",
   "Presenting an LLM multi-agent decision support architecture to German hosts": "Vorstellung einer LLM-Multi-Agenten-Architektur zur Entscheidungsunterstützung vor den deutschen Gastgebern",
   "Presenting an LLM multi-agent (MCP) decision-support architecture for six automated production lines.": "Vorstellung einer LLM-Multi-Agenten-Architektur (MCP) zur Entscheidungsunterstützung für sechs automatisierte Fertigungslinien.",
