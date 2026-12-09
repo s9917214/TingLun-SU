@@ -1,0 +1,210 @@
+/* Research Portfolio page (portfolio.html). Same palette as style.css, kept separate so this page stays light. */
+:root {
+    --color-primary: #2c3e50;
+    --color-accent: #3498db;
+    --color-accent-dark: #2980b9;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #ecf0f1;
+    --text-primary: #2c3e50;
+    --text-secondary: #5d6d7e;
+    --border-color: #dfe6e9;
+    --font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: Georgia, "Times New Roman", serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--color-accent-dark); }
+
+.skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--color-primary); color: #fff; padding: .5rem 1rem; z-index: 10;
+}
+.skip-link:focus { left: 0; }
+
+.pf-wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ---------- Header ---------- */
+.pf-header {
+    background: var(--color-primary);
+    color: #fff;
+    padding: 2.25rem 0 1.75rem;
+}
+.pf-header a { color: #fff; }
+.pf-header-grid { display: flex; align-items: center; gap: 1.25rem; }
+.pf-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.25); flex-shrink: 0; }
+.pf-kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; opacity: .75; }
+.pf-name { font-family: var(--font-heading); font-size: 2.1rem; font-weight: 400; line-height: 1.2; }
+.pf-name span { font-size: 1.3rem; opacity: .7; margin-left: .35rem; }
+.pf-position { font-size: .95rem; opacity: .85; margin-top: .25rem; }
+.pf-thesis { font-size: 1.15rem; line-height: 1.6; margin: 1.25rem 0 1.25rem; max-width: 52rem; }
+.pf-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pf-btn {
+    display: inline-block; padding: .45rem .9rem; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,.4); text-decoration: none; font-size: .9rem;
+    transition: background .2s;
+}
+.pf-btn:hover, .pf-btn:focus-visible { background: rgba(255,255,255,.12); }
+.pf-btn-primary { background: var(--color-accent); border-color: var(--color-accent); font-weight: 600; }
+.pf-btn-primary:hover, .pf-btn-primary:focus-visible { background: var(--color-accent-dark); }
+
+/* ---------- Section titles ---------- */
+.pf-section-title {
+    font-family: var(--font-heading); font-weight: 400; font-size: 1.5rem;
+    margin-bottom: 1rem; padding-bottom: .4rem; border-bottom: 2px solid var(--color-accent);
+    display: inline-block;
+}
+
+/* ---------- 30-second summary ---------- */
+.pf-summary { padding-top: 2.25rem; padding-bottom: 1rem; }
+.pf-thread { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.pf-thread a {
+    display: flex; flex-direction: column; height: 100%;
+    padding: 1rem 1.1rem; border: 1px solid var(--border-color); border-top: 4px solid var(--color-accent);
+    border-radius: 6px; text-decoration: none; color: inherit; background: var(--bg-secondary);
+    transition: box-shadow .2s, transform .2s;
+}
+.pf-thread a:hover, .pf-thread a:focus-visible { box-shadow: 0 4px 12px rgba(0,0,0,.08); transform: translateY(-2px); }
+.pf-thread-no { font-family: var(--font-heading); font-size: 1.4rem; color: var(--color-accent-dark); }
+.pf-thread-label { font-weight: 700; margin: .15rem 0 .35rem; }
+.pf-thread-proof { font-size: .88rem; color: var(--text-secondary); }
+.pf-thread-note { font-size: .92rem; color: var(--text-secondary); margin-top: .75rem; }
+
+.pf-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 1.25rem; }
+.pf-facts > div { display: flex; align-items: center; gap: .75rem; padding: .6rem .2rem; }
+.pf-facts dt { font-family: var(--font-heading); font-size: 2rem; color: var(--color-primary); line-height: 1; }
+.pf-facts dd { font-size: .9rem; font-weight: 600; line-height: 1.35; }
+.pf-facts small { font-weight: 400; color: var(--text-secondary); }
+
+/* ---------- Project cards ---------- */
+.pf-project {
+    margin: 2rem 0; padding: 1.75rem; border: 1px solid var(--border-color); border-radius: 8px;
+    background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+    scroll-margin-top: 1rem;
+}
+.pf-project-head { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.25rem; }
+.pf-no { font-family: var(--font-heading); font-size: 2.4rem; line-height: 1; color: var(--color-accent); }
+.pf-project-title { font-family: var(--font-heading); font-weight: 400; font-size: 1.45rem; line-height: 1.3; }
+.pf-project-meta { font-size: .88rem; color: var(--text-secondary); margin-top: .2rem; }
+
+.pf-project-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem; align-items: start; }
+.pf-project-grid.pf-no-media { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+
+.pf-block + .pf-block { margin-top: .9rem; }
+.pf-block h3, .pf-evidence h3 {
+    font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-secondary); margin-bottom: .2rem;
+}
+.pf-block p { font-size: .97rem; }
+.pf-role { background: #eef6fc; border-left: 3px solid var(--color-accent); padding: .6rem .8rem; border-radius: 0 6px 6px 0; }
+.pf-role h3 { color: var(--color-accent-dark); }
+
+/* Video (thumbnail first, iframe on click) */
+.pf-video { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; }
+.pf-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pf-video-btn { position: absolute; inset: 0; border: 0; padding: 0; cursor: pointer; background: #000; }
+.pf-video-btn img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: opacity .2s; }
+.pf-video-btn:hover img, .pf-video-btn:focus-visible img { opacity: 1; }
+.pf-play {
+    position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; transform: translate(-50%, -50%);
+    background: rgba(204, 0, 0, .9); border-radius: 12px;
+}
+.pf-play::after {
+    content: ""; position: absolute; left: 27px; top: 14px;
+    border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff;
+}
+.pf-video-print { display: none; }
+.pf-caption { font-size: .82rem; color: var(--text-secondary); margin-top: .4rem; }
+
+/* Key finding (project 02) */
+.pf-finding { background: var(--color-primary); color: #fff; border-radius: 8px; padding: 1.25rem 1.3rem; }
+.pf-finding-label { text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; opacity: .75; }
+.pf-finding-value { font-family: var(--font-heading); font-size: 3rem; line-height: 1.1; margin: .2rem 0 .35rem; }
+.pf-finding-why { font-size: .88rem; opacity: .85; margin-top: .6rem; }
+
+/* Simplified flow diagram */
+.pf-flow { margin: 1.4rem 0 0; }
+.pf-flow ol { list-style: none; display: flex; align-items: stretch; gap: 1.6rem; counter-reset: step; }
+.pf-flow li {
+    flex: 1; position: relative; padding: .6rem .7rem; text-align: center; font-size: .86rem; font-weight: 600;
+    background: var(--bg-tertiary); border-radius: 6px; display: flex; align-items: center; justify-content: center;
+}
+.pf-flow li + li::before {
+    content: "→"; position: absolute; left: -1.25rem; top: 50%; transform: translateY(-50%);
+    color: var(--color-accent-dark); font-weight: 700;
+}
+.pf-flow figcaption { font-size: .75rem; color: var(--text-secondary); margin-top: .35rem; text-align: right; }
+
+/* Results */
+.pf-results { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin-top: 1.25rem; }
+.pf-results li { border: 1px solid var(--border-color); border-radius: 6px; padding: .7rem .8rem; text-align: center; }
+.pf-results strong { display: block; font-family: var(--font-heading); font-size: 1.6rem; font-weight: 400; color: var(--color-accent-dark); }
+.pf-results span { font-size: .84rem; color: var(--text-secondary); }
+
+/* Evidence */
+.pf-evidence { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--border-color); }
+.pf-evidence ul { list-style: none; }
+.pf-evidence li { font-size: .88rem; margin-top: .4rem; }
+.pf-tag {
+    display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    background: var(--color-primary); color: #fff; padding: .05rem .45rem; border-radius: 3px; margin-right: .3rem;
+}
+.pf-note { color: var(--text-secondary); }
+
+/* ---------- Other work / next ---------- */
+.pf-other, .pf-next { padding-bottom: 1.5rem; }
+.pf-other ul { padding-left: 1.2rem; }
+.pf-other li { margin-top: .45rem; font-size: .95rem; }
+.pf-more { margin-top: .75rem; font-weight: 600; }
+.pf-next p { max-width: 52rem; }
+
+.pf-footer { margin-top: 2rem; padding: 1.5rem 0; background: var(--bg-secondary); border-top: 1px solid var(--border-color); font-size: .88rem; }
+.pf-footnote { color: var(--text-secondary); font-size: .8rem; margin-top: .3rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+    .pf-thread, .pf-facts { grid-template-columns: 1fr; }
+    .pf-project-grid, .pf-project-grid.pf-no-media { grid-template-columns: 1fr; }
+    .pf-flow ol { flex-direction: column; gap: 1.3rem; }
+    .pf-flow li + li::before { content: "↓"; left: 50%; top: -1.1rem; transform: translateX(-50%); }
+}
+@media (max-width: 480px) {
+    .pf-wrap { padding: 0 1rem; }
+    .pf-header-grid { align-items: flex-start; }
+    .pf-avatar { width: 64px; height: 64px; }
+    .pf-name { font-size: 1.6rem; }
+    .pf-name span { display: block; margin-left: 0; font-size: 1.05rem; }
+    .pf-thesis { font-size: 1.02rem; }
+    .pf-position { font-size: .85rem; }
+    .pf-project { padding: 1.1rem; }
+    .pf-project-title { font-size: 1.2rem; }
+    .pf-no { font-size: 1.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .pf-thread a, .pf-btn, .pf-video-btn img { transition: none; }
+    .pf-thread a:hover { transform: none; }
+}
+
+/* ---------- Print: two clean pages for a professor's desk ---------- */
+@media print {
+    .skip-link, .pf-links .pf-btn:not(.pf-btn-primary), .pf-video, .pf-caption { display: none; }
+    .pf-header { background: none; color: #000; padding: 0 0 .5rem; }
+    .pf-header a { color: #000; }
+    .pf-video-print { display: block; font-size: .8rem; }
+    .pf-video-print::before { content: "Video: "; }
+    .pf-project { break-inside: avoid; box-shadow: none; margin: 1rem 0; }
+    .pf-finding { background: none; color: #000; border: 1px solid #999; }
+    .pf-thread a { background: none; }
+}
