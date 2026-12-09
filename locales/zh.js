@@ -31,6 +31,7 @@ window.I18N_LOCALES.zh = {
   "Location": "所在地",
   "Taichung, Taiwan": "台灣台中",
   "Download Formal CV": "下載正式履歷",
+  "Research Highlights": "研究重點",
   "Recognition in Automation Innovation & Research Excellence": "自動化創新與研究競賽成果",
   "2nd Mitsubishi Electric Smart Automation Innovation Practice Competition (MECA)": "第二屆三菱電機智慧自動化創新實作競賽（MECA）",
   "First Place": "第一名",

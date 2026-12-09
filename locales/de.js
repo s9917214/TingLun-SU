@@ -28,6 +28,7 @@ window.I18N_LOCALES.de = {
   "Email": "E-Mail",
   "Location": "Standort",
   "Download Formal CV": "Lebenslauf herunterladen",
+  "Research Highlights": "Forschungs-Highlights",
   "Recognition in Automation Innovation & Research Excellence": "Auszeichnungen für Innovation in Automatisierung und Forschung",
   "2nd Mitsubishi Electric Smart Automation Innovation Practice Competition (MECA)": "2. Mitsubishi Electric Smart Automation Innovation Practice Competition (MECA)",
   "First Place": "1. Platz",
