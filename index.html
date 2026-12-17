@@ -19,14 +19,7 @@
         var supported = ['en', 'zh', 'de'], lang = null;
         try { lang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
         if (supported.indexOf(lang) < 0) { try { lang = localStorage.getItem('lang'); } catch (e) {} }
-        if (supported.indexOf(lang) < 0) {
-          var prefs = navigator.languages || [navigator.language || 'en'];
-          lang = 'en';
-          for (var i = 0; i < prefs.length; i++) {
-            var p = String(prefs[i]).toLowerCase().slice(0, 2);
-            if (supported.indexOf(p) >= 0) { lang = p; break; }
-          }
-        }
+        if (supported.indexOf(lang) < 0) { lang = 'en'; }
         window.__initialLang = lang;
         if (lang !== 'en') {
           document.documentElement.classList.add('i18n-loading');
@@ -145,15 +138,15 @@
             { "@type": "EducationalOccupationalCredential", "name": "TOEIC 660", "credentialCategory": "certificate" }
           ],
           "award": [
-            "Judge's Special Award — MECA Cup Global Finals 2026, Mitsubishi Electric (Global, held in Japan)",
-            "First Place — 2nd Mitsubishi Electric Smart Automation Innovation Practice Competition (MECA), 2026",
+            "Judges' Special Award — MECA Global Finals 2026, Mitsubishi Electric, Japan",
+            "First Place — 2nd MECA – Mitsubishi Electric Smart Automation Innovation Practice Competition, 2026",
             "Second Place — Smart Manufacturing Talent Cultivation Program Machine Tool PBL Project Competition, 2026",
             "Second Place — National Vocational and Technical College Student Practical Project Competition, 2025",
             "Honorable Mention — Taiwan Society of Precision Engineering 114th Precision Engineering Award, 2025",
             "First Place — 13th Intelligent Automation Equipment Invention Awards, 2024",
             "Third Place — Taiwan Society of Precision Engineering 113th Precision Engineering Award, 2024",
-            "Honorable Mention — Mitsubishi Electric Contest of Automation, 2024",
-            "Honorable Mention — Mitsubishi Electric CNC Smart App Creative Development Competition, 2024",
+            "Honorable Mention — 1st MECA – Mitsubishi Electric Smart Automation Innovation Practice Competition, 2024",
+            "Honorable Mention — 3rd Mitsubishi Electric CNC Smart App Creative Development Competition, 2024",
             "Science & Technology Humanities Award — 27th TDK Cup National Collegiate Creative Design and Production Competition, 2023",
             "3 Gold Medals, 2 Silver Medals and 4 Honorable Mentions in earlier national and regional competitions"
           ],
@@ -617,15 +610,15 @@
                             <article class="award-card-compact highlight">
                                 <div class="award-medal-small">🥇</div>
                                 <div class="award-info">
-                                    <h4 class="award-title-compact">2nd Mitsubishi Electric Smart Automation Innovation Practice Competition (MECA)</h4>
+                                    <h4 class="award-title-compact">2nd MECA – Mitsubishi Electric Smart Automation Innovation Practice Competition</h4>
                                     <span class="award-badge first">First Place</span>
                                 </div>
                             </article>
                             <article class="award-card-compact highlight global-award">
                                 <div class="award-medal-small">🌏</div>
                                 <div class="award-info">
-                                    <h4 class="award-title-compact">MECA Cup Global Finals 2026 &mdash; Mitsubishi Electric (Japan) <span class="award-tag-global">Global</span></h4>
-                                    <span class="award-badge special">Judge&rsquo;s Special Award</span>
+                                    <h4 class="award-title-compact">MECA Global Finals &mdash; Mitsubishi Electric, Japan <span class="award-tag-global">Global</span></h4>
+                                    <span class="award-badge special">Judges&rsquo; Special Award</span>
                                 </div>
                             </article>
                             <article class="award-card-compact highlight">
@@ -641,7 +634,7 @@
                             <div class="photo-grid">
                                 <img src="images/awards/2026/award2.jpeg" alt="2026 Award Main Photo" class="grid-img main" width="600" height="512" loading="lazy">
                                 <div class="grid-side">
-                                    <img src="images/awards/2026/award3.jpg" alt="MECA Cup Global Finals 2026 Judge's Special Award ceremony in Japan" class="grid-img" width="300" height="226" loading="lazy">
+                                    <img src="images/awards/2026/award3.jpg" alt="MECA Global Finals 2026 Judges' Special Award ceremony in Japan" class="grid-img" width="300" height="226" loading="lazy">
                                     <img src="images/awards/2026/award1.jpg" alt="2026 Award Photo 3" class="grid-img" width="300" height="268" loading="lazy">
                                 </div>
                             </div>
@@ -708,7 +701,7 @@
                             <article class="award-card-compact">
                                 <div class="award-medal-small">🏆</div>
                                 <div class="award-info">
-                                    <h4 class="award-title-compact">Mitsubishi Electric Contest of Automation 1st</h4>
+                                    <h4 class="award-title-compact">1st MECA – Mitsubishi Electric Smart Automation Innovation Practice Competition</h4>
                                     <span class="award-badge mention">Honorable Mention</span>
                                 </div>
                             </article>
@@ -716,7 +709,7 @@
                             <article class="award-card-compact">
                                 <div class="award-medal-small">🏆</div>
                                 <div class="award-info">
-                                    <h4 class="award-title-compact">Mitsubishi Electric CNC Smart App Creative Development Competition</h4>
+                                    <h4 class="award-title-compact">3rd Mitsubishi Electric CNC Smart App Creative Development Competition</h4>
                                     <span class="award-badge mention">Honorable Mention</span>
                                 </div>
                             </article>
@@ -826,7 +819,7 @@
                     <div class="project-details">
                         <div class="detail-section">
                             <h4>Abstract</h4>
-                            <p>Leading project planning, technical design, and stakeholder communication for an advanced visual measurement inspection system. Developed core software integrating Large Language Models (LLM) and Model Context Protocol (MCP) for intelligent navigation assistance, revolutionizing quality control processes in manufacturing environments.</p>
+                            <p>Leading project planning, technical design, and stakeholder communication for an advanced visual measurement inspection system. Developed core software integrating Large Language Models (LLM) and Model Context Protocol (MCP) for intelligent navigation assistance, raising measurement-operation accuracy from 92% to 99%, cutting dimension judgment and correction time from 42 s to 24 s, and lowering the defect rate by about 3.3%.</p>
                         </div>
 
                         <div class="detail-section">
@@ -845,20 +838,20 @@
                             <h4>Research Outcomes</h4>
                             <div class="outcomes-grid">
                                 <div class="outcome-card">
-                                    <div class="outcome-value">-52.3%</div>
-                                    <div class="outcome-label">Single part inspection time</div>
+                                    <div class="outcome-value">42 s → 24 s</div>
+                                    <div class="outcome-label">Dimension judgment &amp; correction time</div>
                                 </div>
                                 <div class="outcome-card">
-                                    <div class="outcome-value">-22.7%</div>
-                                    <div class="outcome-label">Defect rate of workpieces</div>
+                                    <div class="outcome-value">92% → 99%</div>
+                                    <div class="outcome-label">Measurement operation accuracy</div>
                                 </div>
                                 <div class="outcome-card">
                                     <div class="outcome-value">MCP Analysis</div>
                                     <div class="outcome-label">Measurement, defect rate, MES data</div>
                                 </div>
                                 <div class="outcome-card">
-                                    <div class="outcome-value">Token Cost -33.9% </div>
-                                    <div class="outcome-label">MCP Hybrid Model</div>
+                                    <div class="outcome-value">Token -40–60%</div>
+                                    <div class="outcome-label">LLM-MCP token usage</div>
                                 </div>
                             </div>
                         </div>
@@ -905,7 +898,7 @@
                     <div class="project-details">
                         <div class="detail-section">
                             <h4>Abstract</h4>
-                            <p>Executed comprehensive three-phase Smart CNC Flexible Manufacturing Factory project, redesigning Plant A and building Plant B from ground up. Deployed 20 CNC machines and 10 robotic arms with full system integration. Led cross-disciplinary team of 42 members covering robotics, CNC communication, software-hardware setup, and advanced control design.</p>
+                            <p>Executed comprehensive three-phase Smart CNC Flexible Manufacturing Factory project, redesigning Plant A and building Plant B from ground up. Deployed 20 CNC machines and 10 robotic arms with full system integration. Led cross-disciplinary team of 42 members covering robotics, CNC communication, software-hardware setup, and advanced control design. Built an LLM-MCP production control room integrating machine, MES, and inspection data, reducing LLM cost by 33.9% on complex queries via a hybrid-model design.</p>
                         </div>
 
                         <div class="detail-section">
@@ -1017,12 +1010,12 @@
                                     <div class="outcome-label">Production efficiency</div>
                                 </div>
                                 <div class="outcome-card">
-                                    <div class="outcome-value">65PPM(-91%)</div>
+                                    <div class="outcome-value">725 → 35 PPM (-95%)</div>
                                     <div class="outcome-label">Forging quality (PPM)</div>
                                 </div>
                                 <div class="outcome-card">
-                                    <div class="outcome-value">+21% in Three production lines</div>
-                                    <div class="outcome-label">Energy utilization</div>
+                                    <div class="outcome-value">-21.5%</div>
+                                    <div class="outcome-label">Per-part production cost</div>
                                 </div>
                                 <div class="outcome-card">
                                     <div class="outcome-value">2024/07 to present</div>
@@ -1116,7 +1109,7 @@
                                 <h4>Impact</h4>
                                 <p class="related-pub">Reduced rework and maintenance costs while improving automation efficiency in unmanned smart manufacturing environments.</p>
                                 <h4>Competition Award</h4>
-                                <p>Mitsubishi Electric CNC Smart App Creative Development Competition </p>
+                                <p>3rd Mitsubishi Electric CNC Smart App Creative Development Competition</p>
                                 <span class="award-badge mention">Honorable Mention</span>
                             </div>
                         </div>
@@ -1185,7 +1178,7 @@
                                     <div class="outcome-label">Reduce the number of farmers</div>
                                 </div>
                                 <div class="outcome-card">
-                                    <div class="outcome-value">±1%</div>
+                                    <div class="outcome-value">&lt;1%</div>
                                     <div class="outcome-label">mushroom damage rate</div>
                                 </div>
                             </div>
@@ -1201,7 +1194,7 @@
                                 <h4>Competition Award</h4>
                                 <p>Taiwan Society of Precision Engineering's 113th Precision </p>
                                 <span class="award-badge third">Third Place</span>
-                                <p>Mitsubishi Electric Contest of Automation 1st </p>
+                                <p>1st MECA – Mitsubishi Electric Smart Automation Innovation Practice Competition</p>
                                 <span class="award-badge mention">Honorable Mention</span>
                             </div>
                         </div>
@@ -1313,7 +1306,7 @@
                         <h3 class="pub-title" translate="no">Automated Spray Path Planning Based on Bayesian Optimization and Ant Colony Optimization</h3>
                         <p class="pub-authors" translate="no">Ta-Jen Peng, Peng-Jen Chen, <strong>Ting-Lun Su</strong>, & Chung-Chieh Lin</p>
                         <p class="pub-venue" translate="no"><em>The International Journal of Advanced Manufacturing Technology</em>, Springer, Vol. 139, pp. 5491–5509, August 2025</p>
-                        <p class="pub-abstract">This paper presents a novel automated spray path planning method combining Bayesian optimization with ant colony optimization for robotic forging applications. The proposed approach achieves significant improvements in production throughput (27%), defect reduction (91%), and cost savings (21%) while maintaining high trajectory accuracy (97.3%). The system enables flexible manufacturing line switching with substantially reduced setup time.</p>
+                        <p class="pub-abstract">This paper presents a novel automated spray path planning method combining Bayesian optimization with ant colony optimization for robotic forging applications. The proposed approach improves lubricant coverage in high-slope regions by over 30%, lowers the loss function from 0.5–0.6 to about 0.06, and reduces the defective forging rate from approximately 725 PPM to 35 PPM (≈95%) in a six-month validation on about 350,000 forgings. The system enables flexible manufacturing line switching with substantially reduced setup time.</p>
 
                         <div class="pub-metrics">
                             <div class="metric-item">
@@ -1705,7 +1698,7 @@
                             </div>
                         </div>
                     </div>
-                    <p class="patent-abstract">An automated device designed to precisely cut mushroom stems, improving efficiency and consistency in agricultural processing. The invention features AI-based cutting control, automated pressing mechanisms, and intelligent sorting systems that significantly enhance productivity in mushroom farming operations. Successfully commercialized with adoption by three manufacturers.</p>
+                    <p class="patent-abstract">An automated device designed to precisely cut mushroom stems, improving efficiency and consistency in agricultural processing. The invention features vision-based stem sizing and PLC cutting control, automated pressing mechanisms, and intelligent sorting systems that significantly enhance productivity in mushroom farming operations. Successfully commercialized with adoption by three manufacturers.</p>
                 </article>
 
                 <article class="patent-card">

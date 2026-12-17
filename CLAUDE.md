@@ -146,7 +146,7 @@ No build or compilation step required - all files are production-ready.
 - **When you change English text in `index.html`, update the matching key in both locale files** (otherwise that element silently stays English).
 - `translate="no"` / `data-i18n-skip` exclude an element and its subtree (used for paper titles, authors, venues, name). `data-i18n-skip-attrs` excludes only attributes.
 - JS-generated text: use `t('English')` (defined at top of `script.js`) and re-render on the `i18nchange` event fired on `document`.
-- Language order: `?lang=` → `localStorage.lang` → browser language → `en` (inline script in `<head>` decides early and hides the body until translated).
+- Language order: `?lang=` → `localStorage.lang` → `en` (browser language is deliberately ignored; first visit is always English) (inline script in `<head>` decides early and hides the body until translated).
 
 ## File Dependencies
 - `index.html` → `style.css` (stylesheet link)
