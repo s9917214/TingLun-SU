@@ -14,7 +14,7 @@ The site follows a research-institute design language (inspired by the Max Planc
 | | |
 |---|---|
 | Industry-academia projects | **6** |
-| Publications | **6** (3 journal articles, 3 conference papers) |
+| Publications | **7** (3 journal articles, 4 conference papers) |
 | Granted patents | **2** |
 | Awards & honors | **19+** |
 
@@ -48,7 +48,7 @@ The site follows a research-institute design language (inspired by the Max Planc
 1. **Overview** — profile, research interests, academic objective, key statistics
 2. **Awards & Honors** — competition awards by year (2020 – 2026)
 3. **Research Projects** — 6 industry-academia projects with video demonstrations
-4. **Publications** — 6 journal and conference papers
+4. **Publications** — 7 journal and conference papers
 5. **Special Experiences** — Germany Industry 4.0 field trip, exchange in Japan, international scholar hosting
 6. **Patents** — 2 granted Taiwanese patents
 7. **Technical Expertise** — skills, tools and certifications
@@ -66,7 +66,7 @@ The site follows a research-institute design language (inspired by the Max Planc
 - **SCI Q2 journal** — *The International Journal of Advanced Manufacturing Technology* (IF 3.4), 2025
 - **Journal of Industrial Mechatronics** (ITRI) — LLM + multi-source manufacturing data for precision machining, 2026
 - **Journal of Automation Intelligence and Robotics** (TAIROA), 2024
-- **Conference papers** — CSMMT 2024, ILT 2023, GTEA 2023
+- **Conference papers** — CSME 2026, CSMMT 2024, ILT 2023, GTEA 2023
 
 ### Awards (selection)
 - **MECA Cup Global Finals 2026** (Mitsubishi Electric, Japan) — Judge's Special Award
