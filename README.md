@@ -16,7 +16,7 @@ The site follows a research-institute design language (inspired by the Max Planc
 | Industry-academia projects | **6** |
 | Publications | **7** (3 journal articles, 4 conference papers) |
 | Granted patents | **2** |
-| Awards & honors | **19+** |
+| Awards & honors | **19** |
 
 ### 🎯 Features
 
@@ -37,7 +37,7 @@ The site follows a research-institute design language (inspired by the Max Planc
 ### Large Language Model Applications
 - LLM + Model Context Protocol (MCP) decision support for production lines
 - Generative AI navigation assistance system
-- Hybrid model architecture (33.9% token cost reduction)
+- Hybrid model architecture (33.9% lower LLM cost on complex queries)
 
 ### Computer Vision & Quality Engineering
 - YOLO-based CNC chip entanglement detection
@@ -58,12 +58,12 @@ The site follows a research-institute design language (inspired by the Max Planc
 ## 🏆 Highlights
 
 ### Industrial Results
-- **Visual inspection system** — 52.3% shorter single-part inspection time, 22.7% lower defect rate
+- **Visual inspection system** — LLM + MCP assistance, with every measurement recorded for traceability
 - **Smart CNC factory** — 80% manpower reduction, in mass production since December 2024
-- **Forging spraying system** — 27% higher production efficiency, 91% fewer forging defects (65 PPM)
+- **Forging spraying system** — 27% higher production efficiency, forging defects down from 725 to 35 PPM (six months, ~350,000 forgings)
 
 ### Publications
-- **SCI Q2 journal** — *The International Journal of Advanced Manufacturing Technology* (IF 3.4), 2025
+- **SCI Q2 journal** — *The International Journal of Advanced Manufacturing Technology* (IF 3.7, 2025), 2025
 - **Journal of Industrial Mechatronics** (ITRI) — LLM + multi-source manufacturing data for precision machining, 2026
 - **Journal of Automation Intelligence and Robotics** (TAIROA), 2024
 - **Conference papers** — CSME 2026, CSMMT 2024, ILT 2023, GTEA 2023
@@ -75,9 +75,9 @@ The site follows a research-institute design language (inspired by the Max Planc
 - **TSPE Precision Engineering Award** — Third Place (2024), Honorable Mention (2025)
 
 ### Intellectual Property
-- **Invention patent** TW I-891383 — Mushroom Stem Cutting Machine (granted May 2025)
+- **Invention patent** TW I-891383 — Mushroom Stem Cutting Machine (granted July 2025)
 - **Utility model patent** TW M-659734 — Mushroom Stem Cutting Machine (granted August 2024)
-- Commercialized and adopted by 3 farms
+- Commercialized and adopted by three local buyers
 
 ## 🌐 International Experience
 
@@ -93,7 +93,7 @@ The site follows a research-institute design language (inspired by the Max Planc
 - **Programming** — Python, C# / C++, Matlab, PLC programming
 - **Design & simulation** — SolidWorks, mold design, plastic injection analysis
 - **Certifications** — AI Application Planner (iPAS), Photovoltaic Installation Class B, Industrial Wiring Class C, Commercial Wiring Class C, TOEIC 660
-- **Languages** — Chinese (native), English (proficient), German (A1, learning)
+- **Languages** — Chinese (native), English (intermediate, TOEIC 660), German (A1, learning)
 
 ## 🌍 Languages / Translations
 
@@ -106,7 +106,7 @@ The page is written once in English; Chinese and German are applied in the brows
 | `locales/zh.js` | 繁體中文 dictionary |
 | `locales/de.js` | Deutsch dictionary |
 
-- **How a language is chosen:** `?lang=` in the URL → the visitor's last choice → browser language → English.
+- **How a language is chosen:** `?lang=` in the URL → the visitor's last choice → English.
 - **Dictionaries are keyed by the English text** of an element. A translation may contain inline HTML (`<strong>`, `<em>`, `<a>`).
 - **Editing English text:** if you change a sentence in `index.html`, update the same key in `locales/zh.js` and `locales/de.js`. Until you do, that sentence simply stays in English in the other languages — nothing breaks.
 - **Not translated on purpose:** elements with `translate="no"` (paper titles, author lists, venues, name) so citations stay exact.
@@ -142,4 +142,4 @@ All content in this repository (code, text, images, documents, and design) may n
 
 > "Bridging AI innovation with industrial reality through intelligent automation and collaborative research."
 
-**Last updated** — November 2026
+**Last updated** — December 2026

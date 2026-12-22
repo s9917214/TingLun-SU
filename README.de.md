@@ -16,7 +16,7 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 | Industrie-Hochschul-Projekte | **6** |
 | Publikationen | **7** (3 Zeitschriftenartikel, 4 Konferenzbeiträge) |
 | Erteilte Patente | **2** |
-| Auszeichnungen | **19+** |
+| Auszeichnungen | **19** |
 
 ### 🎯 Funktionen
 
@@ -37,7 +37,7 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 ### Anwendungen großer Sprachmodelle
 - Entscheidungsunterstützung für Fertigungslinien mit LLM und Model Context Protocol (MCP)
 - Generativer KI-Navigationsassistent
-- Hybride Modellarchitektur (33.9 % geringere Token-Kosten)
+- Hybride Modellarchitektur (33,9 % geringere LLM-Kosten bei komplexen Anfragen)
 
 ### Bildverarbeitung und Qualitätstechnik
 - YOLO-basierte Erkennung von Spänewicklungen an CNC-Maschinen
@@ -58,12 +58,12 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 ## 🏆 Höhepunkte
 
 ### Ergebnisse in der Industrie
-- **Optisches Prüfsystem** — 52.3 % kürzere Prüfzeit pro Teil, 22.7 % geringere Ausschussquote
+- **Optisches Prüfsystem** — LLM- und MCP-Unterstützung, jede Messung wird rückverfolgbar aufgezeichnet
 - **Intelligente CNC-Fabrik** — 80 % weniger Personalaufwand, seit Dezember 2024 in Serienfertigung
-- **Schmiede-Sprühsystem** — 27 % höhere Produktionseffizienz, 91 % weniger Schmiedefehler (65 PPM)
+- **Schmiede-Sprühsystem** — 27 % höhere Produktionseffizienz, Schmiedefehler von 725 auf 35 PPM gesenkt (sechs Monate, ca. 350.000 Teile)
 
 ### Publikationen
-- **SCI-Q2-Zeitschrift** — *The International Journal of Advanced Manufacturing Technology* (IF 3.4), 2025
+- **SCI-Q2-Zeitschrift** — *The International Journal of Advanced Manufacturing Technology* (IF 3.7, 2025), 2025
 - **Journal of Industrial Mechatronics** (ITRI) — LLM und Fertigungsdaten aus mehreren Quellen in der Präzisionsbearbeitung, 2026
 - **Journal of Automation Intelligence and Robotics** (TAIROA), 2024
 - **Konferenzbeiträge** — CSME 2026, CSMMT 2024, ILT 2023, GTEA 2023
@@ -75,9 +75,9 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 - **TSPE Precision Engineering Award** — 3. Platz (2024), Anerkennungspreis (2025)
 
 ### Geistiges Eigentum
-- **Erfindungspatent** TW I-891383 — Maschine zum Abschneiden von Pilzstielen (erteilt Mai 2025)
+- **Erfindungspatent** TW I-891383 — Maschine zum Abschneiden von Pilzstielen (erteilt Juli 2025)
 - **Gebrauchsmuster** TW M-659734 — Maschine zum Abschneiden von Pilzstielen (erteilt August 2024)
-- Kommerzialisiert und von 3 Betrieben eingesetzt
+- Kommerzialisiert und von drei regionalen Abnehmern eingesetzt
 
 ## 🌐 Internationale Erfahrung
 
@@ -93,7 +93,7 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 - **Programmierung** — Python, C# / C++, Matlab, SPS-Programmierung
 - **Konstruktion und Simulation** — SolidWorks, Werkzeugkonstruktion, Spritzgießanalyse
 - **Zertifikate** — AI Application Planner (iPAS), Photovoltaik-Installation Klasse B, Industrieverdrahtung Klasse C, Gebäudeverdrahtung Klasse C, TOEIC 660
-- **Sprachen** — Chinesisch (Muttersprache), Englisch (gute Kenntnisse), Deutsch (A1, im Erwerb)
+- **Sprachen** — Chinesisch (Muttersprache), Englisch (Mittelstufe, TOEIC 660), Deutsch (A1, im Erwerb)
 
 ## 🌍 Sprachen / Übersetzungen
 
@@ -106,7 +106,7 @@ Die Seite wird einmal auf Englisch geschrieben; Chinesisch und Deutsch werden im
 | `locales/zh.js` | Wörterbuch Chinesisch (traditionell) |
 | `locales/de.js` | Wörterbuch Deutsch |
 
-- **Sprachwahl:** `?lang=` in der URL → letzte Auswahl des Besuchers → Browsersprache → Englisch.
+- **Sprachwahl:** `?lang=` in der URL → letzte Auswahl des Besuchers → Englisch.
 - **Die Wörterbücher verwenden den englischen Text** eines Elements als Schlüssel. Übersetzungen dürfen Inline-HTML enthalten (`<strong>`, `<em>`, `<a>`).
 - **Englischen Text ändern:** Wird ein Satz in `index.html` geändert, denselben Schlüssel in `locales/zh.js` und `locales/de.js` anpassen. Bis dahin erscheint der Satz in den anderen Sprachen einfach auf Englisch.
 - **Bewusst nicht übersetzt:** Elemente mit `translate="no"` (Titel, Autoren und Erscheinungsorte der Publikationen, Name), damit Zitate exakt bleiben.
@@ -142,4 +142,4 @@ Sämtliche Inhalte dieses Repositorys (Code, Texte, Bilder, Dokumente und Design
 
 > „KI-Innovation und industrielle Realität verbinden – durch intelligente Automatisierung und gemeinsame Forschung.“
 
-**Zuletzt aktualisiert** — November 2026
+**Zuletzt aktualisiert** — Dezember 2026

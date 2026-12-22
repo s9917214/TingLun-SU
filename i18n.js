@@ -15,7 +15,7 @@
  * - Text created by script.js should call I18N.t('English') and listen for
  *   the "i18nchange" event on document to re-render.
  *
- * Language choice order: ?lang=xx  →  saved choice  →  browser language  →  en
+ * Language choice order: ?lang=xx  →  saved choice  →  en
  * (decided early by the inline script in <head>, exposed as __initialLang)
  * ===================================================================== */
 (function () {
