@@ -14,7 +14,7 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 | | |
 |---|---|
 | Industrie-Hochschul-Projekte | **6** |
-| Publikationen | **6** (3 Zeitschriftenartikel, 3 Konferenzbeiträge) |
+| Publikationen | **7** (3 Zeitschriftenartikel, 4 Konferenzbeiträge) |
 | Erteilte Patente | **2** |
 | Auszeichnungen | **19+** |
 
@@ -48,7 +48,7 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 1. **Überblick** — Profil, Forschungsinteressen, akademisches Ziel, Kennzahlen
 2. **Auszeichnungen** — Wettbewerbspreise nach Jahren (2020 – 2026)
 3. **Forschungsprojekte** — 6 Industrie-Hochschul-Projekte mit Videos
-4. **Publikationen** — 6 Zeitschriften- und Konferenzbeiträge
+4. **Publikationen** — 7 Zeitschriften- und Konferenzbeiträge
 5. **Besondere Erfahrungen** — Industrie-4.0-Studienreise nach Deutschland, Austausch in Japan, Betreuung internationaler Gastwissenschaftler
 6. **Patente** — 2 erteilte taiwanische Patente
 7. **Kompetenzen** — Fähigkeiten, Werkzeuge und Zertifikate
@@ -66,7 +66,7 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 - **SCI-Q2-Zeitschrift** — *The International Journal of Advanced Manufacturing Technology* (IF 3.4), 2025
 - **Journal of Industrial Mechatronics** (ITRI) — LLM und Fertigungsdaten aus mehreren Quellen in der Präzisionsbearbeitung, 2026
 - **Journal of Automation Intelligence and Robotics** (TAIROA), 2024
-- **Konferenzbeiträge** — CSMMT 2024, ILT 2023, GTEA 2023
+- **Konferenzbeiträge** — CSME 2026, CSMMT 2024, ILT 2023, GTEA 2023
 
 ### Auszeichnungen (Auswahl)
 - **MECA Cup Global Finals 2026** (Mitsubishi Electric, Japan) — Sonderpreis der Jury
