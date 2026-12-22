@@ -22,7 +22,7 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 
 - **Dreisprachig (EN / 中文 / DE)** — Sprachumschalter in der Navigationsleiste; die Auswahl wird gespeichert und lässt sich per `?lang=` verlinken
 - **Design im Stil eines Forschungsinstituts** — zurückhaltende Graustufen, sorgfältige Typografie
-- **Videodemonstrationen** — verzögert geladene YouTube-Videos zu jedem Projekt
+- **Videodemonstrationen** — verzögert geladene YouTube-Videos zu fünf von sechs Projekten
 - **Responsiv** — Desktop, Tablet und Smartphone (lange Texte auf dem Handy einklappbar)
 - **Druckfreundlich** — lässt sich als vollständiges Portfolio drucken
 - **SEO und Barrierefreiheit** — strukturierte Daten (JSON-LD), `hreflang`, Sprunglink, ARIA-Labels, Tastaturbedienung
@@ -47,7 +47,7 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 
 1. **Überblick** — Profil, Forschungsinteressen, akademisches Ziel, Kennzahlen
 2. **Auszeichnungen** — Wettbewerbspreise nach Jahren (2020 – 2026)
-3. **Forschungsprojekte** — 6 Industrie-Hochschul-Projekte mit Videos
+3. **Forschungsprojekte** — 6 Industrie-Hochschul-Projekte, fünf davon mit Video
 4. **Publikationen** — 7 Zeitschriften- und Konferenzbeiträge
 5. **Besondere Erfahrungen** — Industrie-4.0-Studienreise nach Deutschland, Austausch in Japan, Betreuung internationaler Gastwissenschaftler
 6. **Patente** — 2 erteilte taiwanische Patente

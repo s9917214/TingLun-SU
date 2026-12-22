@@ -22,7 +22,7 @@ The site follows a research-institute design language (inspired by the Max Planc
 
 - **Trilingual (EN / 中文 / DE)** — language switcher in the navigation bar; the choice is remembered and can be linked with `?lang=`
 - **Research-institute design** — restrained grayscale palette, refined typography
-- **Video demonstrations** — lazy-loaded YouTube embeds for each project
+- **Video demonstrations** — lazy-loaded YouTube embeds for five of the six projects
 - **Fully responsive** — desktop, tablet and mobile (collapsible long text on phones)
 - **Print-friendly** — prints as a clean portfolio document
 - **SEO & accessibility** — JSON-LD structured data, `hreflang` alternates, skip link, ARIA labels, keyboard navigation
@@ -47,7 +47,7 @@ The site follows a research-institute design language (inspired by the Max Planc
 
 1. **Overview** — profile, research interests, academic objective, key statistics
 2. **Awards & Honors** — competition awards by year (2020 – 2026)
-3. **Research Projects** — 6 industry-academia projects with video demonstrations
+3. **Research Projects** — 6 industry-academia projects, five with video demonstrations
 4. **Publications** — 7 journal and conference papers
 5. **Special Experiences** — Germany Industry 4.0 field trip, exchange in Japan, international scholar hosting
 6. **Patents** — 2 granted Taiwanese patents
