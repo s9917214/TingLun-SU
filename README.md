@@ -60,7 +60,7 @@ The site follows a research-institute design language (inspired by the Max Planc
 ### Industrial Results
 - **Visual inspection system** — LLM + MCP assistance, with every measurement recorded for traceability
 - **Smart CNC factory** — 80% manpower reduction, in mass production since December 2024
-- **Forging spraying system** — 27% higher production efficiency, forging defects down from 725 to 35 PPM (six months, ~350,000 forgings)
+- **Forging spraying system** — forging defects down from 725 to 35 PPM (six months, ~350,000 forgings); separately, 27% higher daily preforging output than manual spraying
 
 ### Publications
 - **SCI Q2 journal** — *The International Journal of Advanced Manufacturing Technology* (IF 3.7, 2025), 2025

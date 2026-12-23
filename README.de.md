@@ -60,7 +60,7 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 ### Ergebnisse in der Industrie
 - **Optisches Prüfsystem** — LLM- und MCP-Unterstützung, jede Messung wird rückverfolgbar aufgezeichnet
 - **Intelligente CNC-Fabrik** — 80 % weniger Personalaufwand, seit Dezember 2024 in Serienfertigung
-- **Schmiede-Sprühsystem** — 27 % höhere Produktionseffizienz, Schmiedefehler von 725 auf 35 PPM gesenkt (sechs Monate, ca. 350.000 Teile)
+- **Schmiede-Sprühsystem** — Schmiedefehler von 725 auf 35 PPM gesenkt (sechs Monate, ca. 350.000 Teile); separat: 27 % höhere tägliche Vorschmiedemenge als beim manuellen Sprühen
 
 ### Publikationen
 - **SCI-Q2-Zeitschrift** — *The International Journal of Advanced Manufacturing Technology* (IF 3.7, 2025), 2025
