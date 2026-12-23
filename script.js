@@ -18,12 +18,24 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 navMenu.classList.remove('active');
             }
 
+            // 留下瀏覽紀錄並記住目前位置，讓「上一頁」回到原處，而不是離開網站
+            if (window.location.hash !== targetId) {
+                history.replaceState({ scrollY: window.scrollY }, '');
+                history.pushState(null, '', targetId);
+            }
+
             targetElement.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'
             });
         }
     });
+});
+
+window.addEventListener('popstate', (e) => {
+    if (e.state && typeof e.state.scrollY === 'number') {
+        window.scrollTo({ top: e.state.scrollY, behavior: 'smooth' });
+    }
 });
 
 // ==================== 導航列滾動效果 ====================
@@ -77,23 +89,19 @@ const menuToggle = document.querySelector('.menu-toggle');
 const navMenu = document.querySelector('.nav-menu');
 
 if (menuToggle && navMenu) {
-    menuToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-        menuToggle.classList.toggle('active');
-
-        // 動畫效果
+    // 選單可能由按鈕、選單連結、ESC 或點擊外部關閉；圖示一律跟著選單狀態走
+    const syncToggle = () => {
+        const open = navMenu.classList.contains('active');
         const spans = menuToggle.querySelectorAll('span');
-        if (menuToggle.classList.contains('active')) {
-            spans[0].style.transform = 'rotate(45deg) translate(8px, 8px)';
-            spans[1].style.opacity = '0';
-            spans[2].style.transform = 'rotate(-45deg) translate(7px, -7px)';
-        } else {
-            spans.forEach(span => {
-                span.style.transform = '';
-                span.style.opacity = '';
-            });
-        }
-    });
+        menuToggle.classList.toggle('active', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        spans[0].style.transform = open ? 'rotate(45deg) translate(8px, 8px)' : '';
+        spans[1].style.opacity = open ? '0' : '';
+        spans[2].style.transform = open ? 'rotate(-45deg) translate(7px, -7px)' : '';
+    };
+
+    menuToggle.addEventListener('click', () => navMenu.classList.toggle('active'));
+    new MutationObserver(syncToggle).observe(navMenu, { attributes: true, attributeFilter: ['class'] });
 }
 
 // 註：initializePage() 統一由檔案下方唯一一處 DOMContentLoaded 呼叫。
@@ -565,7 +573,7 @@ console.log('• Web Accessibility (WCAG)');
 console.log('\n💡 Keyboard Shortcuts:');
 console.log('• Press 1-8 to navigate between sections');
 console.log('• Press ESC to close mobile menu');
-console.log('\n🔗 Source: https://github.com/yourusername');
+console.log('\n🔗 Source: https://github.com/s9917214/TingLun-SU');
 
 // ==================== 頁面載入完成 ====================
 window.addEventListener('load', () => {
