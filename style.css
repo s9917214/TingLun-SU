@@ -4158,3 +4158,27 @@ html[lang="de"] .stat-item {
         animation: none;
     }
 }
+
+/* ==================== 平板寬度導覽列 ==================== */
+/* 英文／德文選單在 769–1024px 一列放不下，改成兩列 */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .nav-content { flex-wrap: wrap; }
+    .nav-brand { white-space: nowrap; }
+    .lang-switch { margin-left: auto; }
+    .nav-menu { order: 3; width: 100%; justify-content: space-between; gap: .5rem; }
+    .footer-links { flex-wrap: wrap; }
+}
+
+/* ==================== 列印：不依賴捲動動畫 ==================== */
+/* 卡片原本要捲動到才顯示，直接列印會留下空白頁 */
+@media print {
+    .research-project, .publication-item, .patent-card, .award-card-compact,
+    .early-achievements-compact, .expertise-category, .contact-card {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .project-details-expandable { display: flex !important; }
+    .m-goal:not(.open) .goal-content p { display: block !important; }
+    .btn-expand-details, .scroll-to-top { display: none !important; }
+    .section { page-break-inside: auto; }
+}
