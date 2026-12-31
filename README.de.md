@@ -3,7 +3,7 @@
 [English](README.md) · [繁體中文](README.zh-TW.md) · **Deutsch**
 
 🌐 **Website:** <https://s9917214.github.io/TingLun-SU/> — verfügbar auf Englisch, Chinesisch (traditionell) und Deutsch
-(`?lang=en` · `?lang=zh` · `?lang=de`)
+[EN](https://s9917214.github.io/TingLun-SU/) · [中文](https://s9917214.github.io/TingLun-SU/zh/) · [DE](https://s9917214.github.io/TingLun-SU/de/)
 
 Akademisches Portfolio von Ting-Lun Su mit Forschungsarbeiten zu KI-gestützter Robotik, intelligenter Fertigung, LLM-Anwendungen und Industrie-Hochschul-Kooperation. Erstellt für Bewerbungen um einen Masterstudienplatz und den akademischen Austausch.
 
@@ -20,7 +20,7 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 
 ### 🎯 Funktionen
 
-- **Dreisprachig (EN / 中文 / DE)** — Sprachumschalter in der Navigationsleiste; die Auswahl wird gespeichert und lässt sich per `?lang=` verlinken
+- **Dreisprachig (EN / 中文 / DE)** — Sprachumschalter in der Navigationsleiste; jede Sprache hat eine eigene URL, die Auswahl wird gespeichert
 - **Design im Stil eines Forschungsinstituts** — zurückhaltende Graustufen, sorgfältige Typografie
 - **Videodemonstrationen** — verzögert geladene YouTube-Videos zu fünf von sechs Projekten
 - **Responsiv** — Desktop, Tablet und Smartphone (lange Texte auf dem Handy einklappbar)
@@ -97,16 +97,25 @@ Das Design orientiert sich an Forschungsinstituten (inspiriert vom Max-Planck-In
 
 ## 🌍 Sprachen / Übersetzungen
 
-Die Seite wird einmal auf Englisch geschrieben; Chinesisch und Deutsch werden im Browser angewendet.
+Die Seite wird einmal auf Englisch geschrieben; die chinesische und die deutsche Seite werden daraus erzeugt.
 
 | Datei | Zweck |
 |---|---|
 | `index.html` | Gesamter Inhalt auf Englisch (maßgebliche Fassung) |
-| `i18n.js` | Spracherkennung, Umschalter und Übersetzung der Seite |
+| `i18n.js` | Übersetzungslogik und Sprachlinks |
 | `locales/zh.js` | Wörterbuch Chinesisch (traditionell) |
 | `locales/de.js` | Wörterbuch Deutsch |
+| `zh/index.html`, `de/index.html` | Erzeugte Seiten, nicht von Hand bearbeiten |
+| `tools/build-i18n.js` | Erzeugt die beiden Seiten |
 
-- **Sprachwahl:** `?lang=` in der URL → letzte Auswahl des Besuchers → Englisch.
+Nach Änderungen an `index.html` oder einem Wörterbuch die Seiten neu erzeugen und mit committen:
+
+```bash
+npm --prefix tools install     # nur beim ersten Mal
+npm --prefix tools run build   # schreibt zh/ und de/
+```
+
+- **Sprachwahl:** über die URL (`/`, `/zh/`, `/de/`). Auf `/` leitet `?lang=` oder die letzte Auswahl zur passenden Seite weiter.
 - **Die Wörterbücher verwenden den englischen Text** eines Elements als Schlüssel. Übersetzungen dürfen Inline-HTML enthalten (`<strong>`, `<em>`, `<a>`).
 - **Englischen Text ändern:** Wird ein Satz in `index.html` geändert, denselben Schlüssel in `locales/zh.js` und `locales/de.js` anpassen. Bis dahin erscheint der Satz in den anderen Sprachen einfach auf Englisch.
 - **Bewusst nicht übersetzt:** Elemente mit `translate="no"` (Titel, Autoren und Erscheinungsorte der Publikationen, Name), damit Zitate exakt bleiben.
@@ -116,12 +125,12 @@ Die Seite wird einmal auf Englisch geschrieben; Chinesisch und Deutsch werden im
 
 - **Frontend** — HTML5, CSS3, reines JavaScript (ES6+), keine Abhängigkeiten
 - **Muster** — BEM-ähnliche CSS-Namen, CSS Custom Properties, Animationen mit Intersection Observer
-- **Bereitstellung** — GitHub Pages, kein Build-Schritt
+- **Bereitstellung** — GitHub Pages; nur die zh/de-Seiten werden erzeugt (siehe oben)
 
 ```bash
 # Lokal starten
 python -m http.server 8000
-# dann http://localhost:8000/?lang=de öffnen
+# dann http://localhost:8000/de/ öffnen
 ```
 
 ## 📞 Kontakt

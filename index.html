@@ -9,25 +9,26 @@
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#2c3e50">
     <link rel="canonical" href="https://s9917214.github.io/TingLun-SU/">
-    <link rel="alternate" hreflang="en" href="https://s9917214.github.io/TingLun-SU/?lang=en">
-    <link rel="alternate" hreflang="zh-Hant" href="https://s9917214.github.io/TingLun-SU/?lang=zh">
-    <link rel="alternate" hreflang="de" href="https://s9917214.github.io/TingLun-SU/?lang=de">
+    <link rel="alternate" hreflang="en" href="https://s9917214.github.io/TingLun-SU/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://s9917214.github.io/TingLun-SU/zh/">
+    <link rel="alternate" hreflang="de" href="https://s9917214.github.io/TingLun-SU/de/">
     <link rel="alternate" hreflang="x-default" href="https://s9917214.github.io/TingLun-SU/">
-    <!-- Language: decide early so a non-English page is hidden until translated (no flash of English) -->
+    <!-- Language: ?lang=xx, or the visitor's saved choice, leads to /, /zh/ or /de/ -->
     <script>
       (function () {
-        var supported = ['en', 'zh', 'de'], lang = null;
-        try { lang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-        if (supported.indexOf(lang) < 0) { try { lang = localStorage.getItem('lang'); } catch (e) {} }
-        if (supported.indexOf(lang) < 0) { lang = 'en'; }
-        window.__initialLang = lang;
-        if (lang !== 'en') {
-          document.documentElement.classList.add('i18n-loading');
-          setTimeout(function () { document.documentElement.classList.remove('i18n-loading'); }, 2500);
+        var here = document.documentElement.getAttribute('data-static-lang') || 'en';
+        var params = new URLSearchParams(location.search), lang = params.get('lang');
+        if (!/^(en|zh|de)$/.test(lang)) {
+          lang = null;
+          if (here === 'en') { try { lang = localStorage.getItem('lang'); } catch (e) {} }
         }
+        if (!/^(en|zh|de)$/.test(lang) || lang === here) return;
+        // Keep ?lang=en so the English page does not follow an older saved choice
+        if (lang !== 'en') params.delete('lang');
+        var query = params.toString();
+        location.replace((here === 'en' ? './' : '../') + (lang === 'en' ? '' : lang + '/') + (query ? '?' + query : '') + location.hash);
       })();
     </script>
-    <style>.i18n-loading body { visibility: hidden; }</style>
     <title>蘇挺綸 Ting-Lun Su | Academic Research Portfolio</title>
 
     <!-- Third-party origins used by this page -->
@@ -449,9 +450,9 @@
                     <li><a href="#contact">Contact</a></li>
                 </ul>
                 <div class="lang-switch" role="group" aria-label="Language" translate="no">
-                    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
-                    <button type="button" data-lang="zh" lang="zh-Hant" aria-label="繁體中文">中文</button>
-                    <button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+                    <a href="./" data-lang="en" lang="en" hreflang="en" aria-label="English" class="active" aria-current="true">EN</a>
+                    <a href="zh/" data-lang="zh" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">中文</a>
+                    <a href="de/" data-lang="de" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
                 </div>
                 <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
                     <span></span>

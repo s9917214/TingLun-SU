@@ -1,0 +1,7 @@
+{
+  "name": "tinglun-su-site-tools",
+  "private": true,
+  "description": "Development-only tools. Nothing here is loaded by the website.",
+  "scripts": { "build": "node build-i18n.js" },
+  "devDependencies": { "jsdom": "^31.3.0" }
+}

@@ -15,8 +15,11 @@
  * - Text created by script.js should call I18N.t('English') and listen for
  *   the "i18nchange" event on document to re-render.
  *
- * Language choice order: ?lang=xx  →  saved choice  →  en
- * (decided early by the inline script in <head>, exposed as __initialLang)
+ * Each language has its own page: / (en), /zh/ and /de/.
+ * tools/build-i18n.js runs this file in jsdom to generate the zh and de pages,
+ * which carry <html data-static-lang="xx">. In the browser their markup is
+ * already translated, so this file only serves t() and the language links.
+ * The inline script in <head> handles ?lang=xx and the saved choice.
  * ===================================================================== */
 (function () {
     'use strict';
@@ -31,6 +34,7 @@
     const scriptSrc = (document.currentScript && document.currentScript.src) || location.href;
     const localeUrl = lang => new URL('locales/' + lang + '.js', scriptSrc).href;
 
+    const STATIC_LANG = document.documentElement.dataset.staticLang; // set on generated pages
     let current = 'en';
     const elState = new WeakMap();   // element   -> { text, html, applied }
     const nodeState = new WeakMap(); // text node -> { orig, applied }
@@ -136,7 +140,8 @@
         document.querySelectorAll('.lang-switch [data-lang]').forEach(btn => {
             const on = btn.dataset.lang === current;
             btn.classList.toggle('active', on);
-            btn.setAttribute('aria-pressed', String(on));
+            if (on) btn.setAttribute('aria-current', 'true');
+            else btn.removeAttribute('aria-current');
         });
     }
 
@@ -156,6 +161,7 @@
     }
 
     function apply() {
+        if (STATIC_LANG) return; // already translated at build time
         document.documentElement.lang = HTML_LANG[current];
         if (titleOrig === null) titleOrig = document.title;
         document.title = lookup(titleOrig) ?? titleOrig;
@@ -163,23 +169,11 @@
         updateSwitcher();
     }
 
-    async function setLanguage(lang, opts = {}) {
+    async function setLanguage(lang) {
         if (!SUPPORTED.includes(lang)) lang = 'en';
         await loadLocale(lang);
         current = lang;
         apply();
-        document.documentElement.classList.remove('i18n-loading');
-
-        if (opts.persist) {
-            try { localStorage.setItem('lang', lang); } catch (e) { /* storage blocked */ }
-            try {
-                const url = new URL(location.href);
-                if (url.searchParams.has('lang')) {
-                    url.searchParams.set('lang', lang);
-                    history.replaceState(history.state, '', url);
-                }
-            } catch (e) { /* ignore */ }
-        }
         document.dispatchEvent(new CustomEvent('i18nchange', { detail: { lang } }));
     }
 
@@ -191,10 +185,21 @@
         refresh(root) { if (current !== 'en') walk(root || document.body); }
     };
 
+    /** The section being read, so switching language returns to the same place. */
+    function currentHash() {
+        let id = '';
+        document.querySelectorAll('section[id]').forEach(s => {
+            if (s.getBoundingClientRect().top <= innerHeight * 0.4) id = s.id;
+        });
+        return id && scrollY > 200 ? '#' + id : '';
+    }
+
     document.addEventListener('click', e => {
-        const btn = e.target.closest && e.target.closest('.lang-switch [data-lang]');
-        if (btn) setLanguage(btn.dataset.lang, { persist: true });
+        const link = e.target.closest && e.target.closest('.lang-switch a[data-lang]');
+        if (!link) return;
+        try { localStorage.setItem('lang', link.dataset.lang); } catch (err) { /* storage blocked */ }
+        link.hash = currentHash();
     });
 
-    setLanguage(window.__initialLang || 'en');
+    setLanguage(STATIC_LANG || 'en');
 })();

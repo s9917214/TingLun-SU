@@ -13,3 +13,6 @@ venv/
 /images/video_thumbs/LXYMAyIWycE.jpg
 /images/video_thumbs/sP_Za7tD5eg.jpg
 /images/video_thumbs/TEZfkRLCy_M.jpg
+
+# Development tools
+/tools/node_modules/

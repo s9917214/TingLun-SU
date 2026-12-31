@@ -3,7 +3,7 @@
 [English](README.md) · **繁體中文** · [Deutsch](README.de.md)
 
 🌐 **網站：** <https://s9917214.github.io/TingLun-SU/> — 提供 English、繁體中文、Deutsch 三種語言
-（`?lang=en` · `?lang=zh` · `?lang=de`）
+[EN](https://s9917214.github.io/TingLun-SU/) · [中文](https://s9917214.github.io/TingLun-SU/zh/) · [DE](https://s9917214.github.io/TingLun-SU/de/)
 
 蘇挺綸的學術作品集網站，呈現 AI 驅動機器人、智慧製造、大型語言模型應用與產學合作的研究成果，用於研究所申請與學術交流。
 
@@ -20,7 +20,7 @@
 
 ### 🎯 網站特色
 
-- **三語切換（EN／中文／DE）** — 導覽列可切換語言，會記住訪客的選擇，也可用 `?lang=` 直接分享特定語言
+- **三語切換（EN／中文／DE）** — 導覽列可切換語言，每種語言有獨立網址，並會記住訪客的選擇
 - **研究機構風格設計** — 沉穩灰階配色、精緻排版
 - **影片展示** — 六個計畫中有五個附延遲載入的 YouTube 影片
 - **響應式設計** — 支援桌機、平板與手機（手機版長文字可收合）
@@ -97,16 +97,25 @@
 
 ## 🌍 多語系說明
 
-網頁內容只寫一次英文，中文與德文由瀏覽器端套用。
+網頁內容只寫一次英文，中文與德文頁面由腳本產生。
 
 | 檔案 | 用途 |
 |---|---|
 | `index.html` | 全部內容（英文，為唯一原始版本） |
-| `i18n.js` | 語言偵測、切換按鈕、頁面翻譯 |
+| `i18n.js` | 翻譯引擎與語言連結 |
 | `locales/zh.js` | 繁體中文字典 |
 | `locales/de.js` | 德文字典 |
+| `zh/index.html`、`de/index.html` | 自動產生的頁面，請勿手動修改 |
+| `tools/build-i18n.js` | 產生上述兩個頁面 |
 
-- **語言選擇順序：** 網址 `?lang=` → 訪客上次的選擇 → 英文。
+修改 `index.html` 或字典後，請重新產生頁面並一起 commit：
+
+```bash
+npm --prefix tools install     # 只有第一次需要
+npm --prefix tools run build   # 產生 zh/ 與 de/
+```
+
+- **語言選擇順序：** 由網址決定（`/`、`/zh/`、`/de/`）。在 `/` 時，`?lang=` 或訪客上次的選擇會轉到對應頁面。
 - **字典以元素的英文文字為 key**，譯文可包含行內 HTML（`<strong>`、`<em>`、`<a>`）。
 - **修改英文內容時：** 改了 `index.html` 的句子，請同步更新 `locales/zh.js` 與 `locales/de.js` 中相同的 key。未更新前，該句在其他語言會顯示英文，不會出錯。
 - **刻意不翻譯：** 標有 `translate="no"` 的元素（論文標題、作者、刊名、姓名），確保引用格式正確。
@@ -116,12 +125,12 @@
 
 - **前端** — HTML5、CSS3、原生 JavaScript（ES6+），無外部相依套件
 - **設計模式** — BEM 風格 CSS 命名、CSS 自訂屬性、Intersection Observer 動畫
-- **部署** — GitHub Pages，無需建置
+- **部署** — GitHub Pages；只有中文、德文頁面需要產生（見上方）
 
 ```bash
 # 本機執行
 python -m http.server 8000
-# 開啟 http://localhost:8000（或 http://localhost:8000/?lang=zh）
+# 開啟 http://localhost:8000（或 http://localhost:8000/zh/）
 ```
 
 ## 📞 聯絡方式

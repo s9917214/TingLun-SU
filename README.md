@@ -3,7 +3,7 @@
 **English** · [繁體中文](README.zh-TW.md) · [Deutsch](README.de.md)
 
 🌐 **Live site:** <https://s9917214.github.io/TingLun-SU/> — available in English, 繁體中文 and Deutsch
-(`?lang=en` · `?lang=zh` · `?lang=de`)
+[EN](https://s9917214.github.io/TingLun-SU/) · [中文](https://s9917214.github.io/TingLun-SU/zh/) · [DE](https://s9917214.github.io/TingLun-SU/de/)
 
 Academic portfolio of Ting-Lun Su, showcasing research in AI-driven robotics, intelligent manufacturing, LLM applications and industry-academia collaboration. Built for graduate school (Master's) applications and academic exchange.
 
@@ -20,7 +20,7 @@ The site follows a research-institute design language (inspired by the Max Planc
 
 ### 🎯 Features
 
-- **Trilingual (EN / 中文 / DE)** — language switcher in the navigation bar; the choice is remembered and can be linked with `?lang=`
+- **Trilingual (EN / 中文 / DE)** — language switcher in the navigation bar; each language has its own URL and the choice is remembered
 - **Research-institute design** — restrained grayscale palette, refined typography
 - **Video demonstrations** — lazy-loaded YouTube embeds for five of the six projects
 - **Fully responsive** — desktop, tablet and mobile (collapsible long text on phones)
@@ -97,16 +97,25 @@ The site follows a research-institute design language (inspired by the Max Planc
 
 ## 🌍 Languages / Translations
 
-The page is written once in English; Chinese and German are applied in the browser.
+The page is written once in English; the Chinese and German pages are generated from it.
 
 | File | Purpose |
 |---|---|
 | `index.html` | All content, in English (source of truth) |
-| `i18n.js` | Language detection, switcher, and DOM translation |
+| `i18n.js` | Translation engine and language links |
 | `locales/zh.js` | 繁體中文 dictionary |
 | `locales/de.js` | Deutsch dictionary |
+| `zh/index.html`, `de/index.html` | Generated pages — do not edit by hand |
+| `tools/build-i18n.js` | Generates the two pages |
 
-- **How a language is chosen:** `?lang=` in the URL → the visitor's last choice → English.
+After editing `index.html` or a dictionary, regenerate and commit the pages:
+
+```bash
+npm --prefix tools install     # first time only
+npm --prefix tools run build   # writes zh/ and de/
+```
+
+- **How a language is chosen:** the URL (`/`, `/zh/`, `/de/`). On `/`, `?lang=` or the visitor's last choice redirects to the matching page.
 - **Dictionaries are keyed by the English text** of an element. A translation may contain inline HTML (`<strong>`, `<em>`, `<a>`).
 - **Editing English text:** if you change a sentence in `index.html`, update the same key in `locales/zh.js` and `locales/de.js`. Until you do, that sentence simply stays in English in the other languages — nothing breaks.
 - **Not translated on purpose:** elements with `translate="no"` (paper titles, author lists, venues, name) so citations stay exact.
@@ -116,12 +125,12 @@ The page is written once in English; Chinese and German are applied in the brows
 
 - **Frontend** — HTML5, CSS3, vanilla JavaScript (ES6+), no dependencies
 - **Patterns** — BEM-like CSS naming, CSS custom properties, Intersection Observer animations
-- **Deployment** — GitHub Pages, no build step
+- **Deployment** — GitHub Pages; only the zh/de pages are generated (see above)
 
 ```bash
 # Run locally
 python -m http.server 8000
-# then open http://localhost:8000  (or http://localhost:8000/?lang=de)
+# then open http://localhost:8000  (or http://localhost:8000/de/)
 ```
 
 ## 📞 Contact

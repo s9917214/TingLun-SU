@@ -138,20 +138,21 @@ GitHub Pages deployment:
 3. Select `main` branch
 4. Site available at `https://username.github.io`
 
-No build or compilation step required - all files are production-ready.
+The only build step is regenerating the zh/de pages (see Internationalization); GitHub Pages serves the committed files as they are.
 
 ## Internationalization (EN / 繁體中文 / DE)
-- English in `index.html` is the source of truth; `i18n.js` translates the DOM at runtime using `locales/zh.js` and `locales/de.js` (loaded on demand).
+- English in `index.html` is the source of truth. `zh/index.html` and `de/index.html` are **generated** from it by `tools/build-i18n.js` (runs `i18n.js` + `locales/*.js` in jsdom). Never edit them by hand.
+- **After any change to `index.html` or `locales/`, run `npm --prefix tools run build`** (first time: `npm --prefix tools install`) and commit the regenerated pages. The script lists strings without a translation. Per-language meta descriptions live in the script.
 - Dictionaries are keyed by an element's whitespace-collapsed English `textContent`; values may contain inline HTML. Attributes `alt`, `title`, `aria-label`, `placeholder` are translated the same way.
 - **When you change English text in `index.html`, update the matching key in both locale files** (otherwise that element silently stays English).
 - `translate="no"` / `data-i18n-skip` exclude an element and its subtree (used for paper titles, authors, venues, name). `data-i18n-skip-attrs` excludes only attributes.
 - JS-generated text: use `t('English')` (defined at top of `script.js`) and re-render on the `i18nchange` event fired on `document`.
-- Language order: `?lang=` → `localStorage.lang` → `en` (browser language is deliberately ignored; first visit is always English) (inline script in `<head>` decides early and hides the body until translated).
+- Each language has its own URL: `/`, `/zh/`, `/de/`. On `/`, `?lang=` or `localStorage.lang` redirects to the matching page (browser language is deliberately ignored; first visit is always English) (inline script in `<head>`).
 
 ## File Dependencies
 - `index.html` → `style.css` (stylesheet link)
 - `index.html` → `i18n.js` → `script.js` (script tags at end of body, in that order)
-- `i18n.js` → `locales/zh.js`, `locales/de.js` (injected when that language is selected)
+- `zh/index.html`, `de/index.html` → same root assets via `../`, plus their `locales/*.js`
 - Video files (if using local videos) → `videos/` directory
 - Optional: `papers/` directory for PDF downloads
 

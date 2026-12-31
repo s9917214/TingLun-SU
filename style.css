@@ -4149,7 +4149,8 @@ section[id] {
     flex-shrink: 0;
 }
 
-.lang-switch button {
+.lang-switch a {
+    text-decoration: none;
     font: inherit;
     font-size: 0.75rem;
     font-weight: 600;
@@ -4163,16 +4164,16 @@ section[id] {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.lang-switch button:hover {
+.lang-switch a:hover {
     color: var(--color-primary);
 }
 
-.lang-switch button.active {
+.lang-switch a.active {
     background: var(--color-primary);
     color: var(--text-inverse);
 }
 
-.lang-switch button:focus-visible {
+.lang-switch a:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 1px;
 }
