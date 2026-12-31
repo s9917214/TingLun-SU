@@ -207,42 +207,303 @@ function initStatsAnimation() {
 // ==================== YouTube 滾動自動播放 ====================
 let youtubePlayers = {};
 
-// 1. 動態載入 YouTube IFrame API
-const tag = document.createElement('script');
-tag.src = "https://www.youtube.com/iframe_api";
-const firstScriptTag = document.getElementsByTagName('script')[0];
-firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-// 2. API 準備好後會呼叫此函數
-window.onYouTubeIframeAPIReady = function() {
-    const playerDivs = document.querySelectorAll('.youtube-player');
-    playerDivs.forEach(playerDiv => {
-        const videoId = playerDiv.dataset.videoId;
-        const playerId = playerDiv.id;
-        const startTime = parseInt(playerDiv.dataset.start) || 0; // 讀取開始時間（秒），預設為 0
-
-        const player = new YT.Player(playerId, {
-            height: '100%',
-            width: '100%',
-            videoId: videoId,
-            playerVars: {
-                'autoplay': 1,
-                'mute': 1,
-                'controls': 0,
-                'loop': 1,
-                'playlist': videoId, // loop需要playlist
-                'start': startTime, // 設定開始時間
-                'modestbranding': 1,
-                'showinfo': 0,
-                'rel': 0
-            },
-            events: {
-                'onReady': onPlayerReady
-            }
+// 1. YouTube IFrame API 只在第一支影片接近畫面時下載
+let youtubeApi = null;
+function loadYouTubeApi() {
+    if (!youtubeApi) {
+        youtubeApi = new Promise((resolve, reject) => {
+            window.onYouTubeIframeAPIReady = resolve;
+            const tag = document.createElement('script');
+            tag.src = 'https://www.youtube.com/iframe_api';
+            tag.onerror = () => {
+                youtubeApi = null; // 下次接近影片時可重試
+                tag.remove();
+                reject(new Error('YouTube API failed to load'));
+            };
+            document.head.appendChild(tag);
         });
-        youtubePlayers[playerId] = player;
+    }
+    return youtubeApi;
+}
+
+// 2. 建立單一播放器
+function createYouTubePlayer(playerDiv) {
+    const videoId = playerDiv.dataset.videoId;
+    const playerId = playerDiv.id;
+    const startTime = parseInt(playerDiv.dataset.start) || 0; // 讀取開始時間（秒），預設為 0
+
+    youtubePlayers[playerId] = new YT.Player(playerId, {
+        height: '100%',
+        width: '100%',
+        videoId: videoId,
+        playerVars: {
+            'autoplay': 0, // 由 onPlayerReady 的觀察器在影片可見時播放
+            'mute': 1,
+            'playsinline': 1,
+            'controls': 0, // 改用下方自製的精簡控制列
+            'loop': 1,
+            'playlist': videoId, // loop需要playlist
+            'start': startTime, // 設定開始時間
+            'modestbranding': 1,
+            'showinfo': 0,
+            'rel': 0
+        },
+        events: {
+            'onReady': onPlayerReady
+        }
     });
+}
+
+// 影片距離畫面 800px 內才載入；載入期間先顯示縮圖
+const youtubeLoadObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const wrapper = entry.target;
+        const playerDiv = wrapper.querySelector('.youtube-player');
+        observer.unobserve(wrapper);
+        if (!playerDiv) return;
+        wrapper.style.setProperty('--poster', `url("https://i.ytimg.com/vi/${playerDiv.dataset.videoId}/hqdefault.jpg")`);
+        loadYouTubeApi()
+            .then(() => createYouTubePlayer(playerDiv))
+            .catch(() => setTimeout(() => observer.observe(wrapper), 5000));
+    });
+}, { rootMargin: '800px 0px' });
+
+document.querySelectorAll('.video-wrapper[data-video-type="youtube"]').forEach(wrapper => {
+    youtubeLoadObserver.observe(wrapper);
+});
+
+// 精簡控制列：播放、時間軸、時間、速度、靜音、全螢幕
+const VIDEO_ICONS = {
+    play: '<path fill="currentColor" stroke="none" d="M8.5 5.5v13l10-6.5z"/>',
+    pause: '<path d="M9 6.5v11M15 6.5v11" stroke-width="3"/>',
+    muted: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>',
+    sound: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.5a7.8 7.8 0 0 1 0 11"/>',
+    fullscreen: '<path d="M5 9.5V5h4.5M14.5 5H19v4.5M19 14.5V19h-4.5M9.5 19H5v-4.5"/>'
 };
+
+function formatVideoTime(seconds) {
+    const total = Math.max(0, Math.floor(seconds || 0));
+    return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
+}
+
+function buildVideoControls(player, wrapper, defaultSpeed) {
+    const bar = document.createElement('div');
+    bar.className = 'video-controls';
+    bar.setAttribute('translate', 'no');
+
+    const addButton = onClick => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.addEventListener('click', onClick);
+        return button;
+    };
+    const setLabel = (el, label) => {
+        const text = t(label);
+        if (el.getAttribute('aria-label') !== text) {
+            el.setAttribute('aria-label', text);
+            el.title = text;
+        }
+    };
+    const setIcon = (button, icon) => {
+        if (button.dataset.icon === icon) return;
+        button.dataset.icon = icon;
+        button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${VIDEO_ICONS[icon]}</svg>`;
+    };
+
+    // 播放中 (1) 或緩衝中 (3) 都視為播放
+    const isPlaying = () => [1, 3].includes(player.getPlayerState());
+    const playButton = addButton(() => (isPlaying() ? player.pauseVideo() : player.playVideo()));
+    playButton.className = 'video-play';
+
+    const seek = document.createElement('input');
+    seek.type = 'range';
+    seek.className = 'video-seek';
+    seek.min = 0;
+    seek.step = 'any';
+    seek.value = 0;
+
+    // 刻度尺：與導覽列的章節刻度同一套語彙，每格代表固定秒數
+    const rail = document.createElement('div');
+    rail.className = 'video-rail';
+    const ruler = document.createElement('div');
+    ruler.className = 'video-ruler';
+    const ticksBox = document.createElement('div');
+    const fill = document.createElement('div');
+    fill.className = 'video-fill';
+    const node = document.createElement('div');
+    node.className = 'video-node';
+    ruler.append(ticksBox, fill, node);
+    rail.append(seek, ruler);
+
+    let ticks = [];
+    let ticksFor = 0;
+    let passedTicks = -1;
+    const drawTicks = duration => {
+        ticksFor = duration;
+        passedTicks = -1;
+        const step = [5, 10, 15, 30, 60, 120, 300, 600].find(s => duration / s <= 12) || duration / 12;
+        ticks = [];
+        // 太靠近結尾的刻度略過，避免和終點刻度黏在一起
+        for (let at = 0; at < duration - step * 0.4; at += step) ticks.push({ at });
+        ticks.push({ at: duration });
+        ticksBox.replaceChildren(...ticks.map(tick => {
+            tick.el = document.createElement('i');
+            tick.el.style.left = (tick.at / duration * 100) + '%';
+            return tick.el;
+        }));
+    };
+
+    const time = document.createElement('span');
+    time.className = 'video-time';
+    const timeNow = document.createElement('b');
+    const timeTotal = document.createElement('span');
+    time.append(timeNow, timeTotal);
+
+    const speeds = [1, 1.25, 1.5, 1.75, 2];
+    let speed = defaultSpeed;
+    const speedButton = addButton(() => {
+        speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+        player.setPlaybackRate(speed);
+        speedButton.textContent = speed + 'x';
+    });
+    speedButton.className = 'video-speed';
+    speedButton.textContent = speed + 'x';
+
+    // 以按鈕目前顯示的狀態為準，因為 isMuted() 會延遲更新
+    const muteButton = addButton(() => {
+        const muted = muteButton.dataset.icon === 'muted';
+        if (muted) player.unMute(); else player.mute();
+        setIcon(muteButton, muted ? 'sound' : 'muted');
+        setLabel(muteButton, muted ? 'Mute' : 'Unmute');
+    });
+    setIcon(muteButton, player.isMuted() ? 'muted' : 'sound');
+
+    bar.append(playButton, rail, time, speedButton, muteButton);
+
+    // iPhone Safari 不支援一般元素全螢幕，不顯示按鈕
+    let fullscreenButton = null;
+    if (wrapper.requestFullscreen) {
+        fullscreenButton = addButton(() => {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else wrapper.requestFullscreen().catch(() => {});
+        });
+        setIcon(fullscreenButton, 'fullscreen');
+        bar.append(fullscreenButton);
+    }
+
+    let dragging = false;
+    let position = 0;        // 畫面上顯示的秒數
+    let reported = -1;       // YouTube 上次回報的秒數
+    let drift = 0;           // 回報值與畫面的差距，由 frame() 慢慢補掉
+    let seekTarget = null;   // 跳轉中：忽略 YouTube 仍回報的舊位置
+    let seekDeadline = 0;
+    let frameId = 0;
+    let lastFrame = 0;
+
+    // 只動 transform，不觸發重新排版
+    const paint = () => {
+        const duration = player.getDuration() || 0;
+        if (duration && duration !== ticksFor) {
+            drawTicks(duration);
+            seek.max = duration;
+        }
+        const ratio = duration ? Math.min(1, position / duration) : 0;
+        fill.style.transform = `scaleX(${ratio})`;
+        node.style.transform = `translateX(${ratio * 100}%)`;
+        // 節點越過刻度時才更新刻度顏色
+        const passed = ticks.filter(tick => tick.at <= position).length;
+        if (passed !== passedTicks) {
+            passedTicks = passed;
+            ticks.forEach((tick, i) => tick.el.classList.toggle('passed', i < passed));
+        }
+        const now = formatVideoTime(position);
+        const total = ' / ' + formatVideoTime(duration);
+        if (timeNow.textContent !== now || timeTotal.textContent !== total) {
+            timeNow.textContent = now;
+            timeTotal.textContent = total;
+            seek.setAttribute('aria-valuetext', now + total);
+            if (!dragging) seek.value = position;
+        }
+    };
+
+    // YouTube 每秒只回報幾次時間；差距小就漸進修正，差距大（跳轉、循環）才直接對齊
+    const sync = () => {
+        const current = player.getCurrentTime() || 0;
+        if (dragging || current === reported) return;
+        reported = current;
+        if (seekTarget !== null) {
+            if (Math.abs(current - seekTarget) > 1.5 && performance.now() < seekDeadline) return;
+            seekTarget = null;
+        }
+        drift = current - position;
+        if (Math.abs(drift) > 1 || player.getPlayerState() !== 1) {
+            position = current;
+            drift = 0;
+        }
+    };
+
+    const frame = now => {
+        frameId = 0;
+        if (player.getPlayerState() !== 1) return;
+        const elapsed = Math.min(0.1, (now - lastFrame) / 1000);
+        lastFrame = now;
+        sync();
+        if (!dragging && seekTarget === null) {
+            const step = elapsed * (player.getPlaybackRate() || speed);
+            // 修正量不超過步幅的一半，節點只會微調快慢，不會倒退
+            const fix = Math.max(-step / 2, Math.min(step / 2, drift * elapsed * 2));
+            drift -= fix;
+            position = Math.min(position + step + fix, player.getDuration() || Infinity);
+        }
+        paint();
+        frameId = requestAnimationFrame(frame);
+    };
+
+    seek.addEventListener('input', () => {
+        dragging = true;
+        position = parseFloat(seek.value);
+        paint();
+        player.seekTo(position, false);
+    });
+    seek.addEventListener('change', () => {
+        dragging = false;
+        position = parseFloat(seek.value);
+        drift = 0;
+        seekTarget = position;
+        seekDeadline = performance.now() + 3000;
+        player.seekTo(position, true);
+        paint();
+    });
+
+    // 低頻檢查播放狀態；真正的移動交給 frame()，暫停或離開畫面時不耗效能
+    const refresh = () => {
+        const playing = isPlaying();
+        setIcon(playButton, playing ? 'pause' : 'play');
+        setLabel(playButton, playing ? 'Pause' : 'Play');
+        if (player.getPlayerState() === 1) {
+            if (!frameId) {
+                lastFrame = performance.now();
+                frameId = requestAnimationFrame(frame);
+            }
+        } else {
+            sync();
+            paint();
+        }
+    };
+    const relabel = () => {
+        setLabel(seek, 'Seek');
+        setLabel(speedButton, 'Playback speed');
+        setLabel(muteButton, muteButton.dataset.icon === 'muted' ? 'Unmute' : 'Mute');
+        if (fullscreenButton) setLabel(fullscreenButton, 'Fullscreen');
+        refresh();
+    };
+    document.addEventListener('i18nchange', relabel);
+    relabel();
+    setInterval(() => { if (!document.hidden) refresh(); }, 250);
+
+    wrapper.appendChild(bar);
+}
 
 // 3. 播放器準備好後的處理
 function onPlayerReady(event) {
@@ -253,37 +514,7 @@ function onPlayerReady(event) {
     const defaultSpeed = parseFloat(playerWrapper.dataset.defaultSpeed) || 2;
     player.setPlaybackRate(defaultSpeed);
 
-    // 建立速度控制按鈕
-    const speedButton = document.createElement('div');
-    speedButton.className = 'speed-button';
-    speedButton.textContent = defaultSpeed + 'x';
-    speedButton.dataset.currentSpeed = String(defaultSpeed);
-    playerWrapper.appendChild(speedButton);
-
-    // 速度選項
-    const speedOptions = [1, 1.25, 1.5, 1.75, 2];
-    speedButton.addEventListener('click', () => {
-        const currentIndex = speedOptions.indexOf(parseFloat(speedButton.dataset.currentSpeed));
-        const nextIndex = (currentIndex + 1) % speedOptions.length;
-        const newSpeed = speedOptions[nextIndex];
-        player.setPlaybackRate(newSpeed);
-        speedButton.dataset.currentSpeed = newSpeed.toString();
-        speedButton.textContent = newSpeed === 1 ? '1x' : newSpeed + 'x';
-    });
-
-    // 建立取消靜音按鈕
-    const unmuteButton = document.createElement('div');
-    unmuteButton.className = 'unmute-button';
-    unmuteButton.innerHTML = `<svg viewBox="0 0 24 24">
-        <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
-        <path fill="currentColor" d="M1.7,14.7L3.1,16.1L4.8,14.4L6.5,16.1L7.9,14.7L6.2,13L7.9,11.3L6.5,9.9L4.8,11.6L3.1,9.9L1.7,11.3L3.4,13L1.7,14.7Z" style="transform: scale(0.6) translate(28px, 6px);" />
-    </svg>`;
-    playerWrapper.appendChild(unmuteButton);
-
-    unmuteButton.addEventListener('click', () => {
-        player.unMute();
-        unmuteButton.classList.add('hidden');
-    });
+    buildVideoControls(player, playerWrapper, defaultSpeed);
 
     // 設定 Intersection Observer
     const videoObserver = new IntersectionObserver((entries) => {

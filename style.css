@@ -2569,54 +2569,257 @@ button,
     left: 0;
 }
 
-.unmute-button {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.2); /* 更透明的背景 */
-    display: flex;
-    justify-content: flex-end; /* 圖示靠右 */
-    align-items: flex-end;   /* 圖示靠下 */
-    padding: 15px; /* 距離邊角的間距 */
-    cursor: pointer;
-    z-index: 10;
-    opacity: 1;
-    transition: opacity 0.3s ease;
+/* 影片控制列：位於畫面下方，不遮住影片字幕。
+   時間軸沿用導覽列章節刻度尺的細線、刻度與藍色節點。 */
+.video-wrapper[data-video-type="youtube"] {
+    --bar-h: 44px;
+    padding-bottom: calc(56.25% + var(--bar-h));
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
 }
 
-.unmute-button.hidden {
-    opacity: 0;
+.video-wrapper[data-video-type="youtube"]::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 var(--bar-h);
+    background: #000 var(--poster, none) center / cover no-repeat;
+    border-radius: 6px;
+}
+
+.video-wrapper[data-video-type="youtube"] iframe {
+    /* 以兩倍尺寸渲染再縮小一半，讓 YouTube 內建的標題與按鈕變小 */
+    width: 200%;
+    height: calc((100% - var(--bar-h)) * 2);
+    transform: scale(0.5);
+    transform-origin: 0 0;
+    border-radius: 12px; /* 縮小一半後為 6px */
+}
+
+.video-wrapper[data-video-type="youtube"]:fullscreen {
+    height: 100%;
+    padding-bottom: 0;
+    background: var(--bg-primary);
+}
+
+.video-wrapper[data-video-type="youtube"]:fullscreen::before,
+.video-wrapper[data-video-type="youtube"]:fullscreen iframe {
+    border-radius: 0;
+}
+
+.video-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--bar-h);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-secondary);
+    container-type: inline-size;
+}
+
+.video-wrapper:fullscreen .video-controls {
+    padding: 0 var(--spacing-sm);
+}
+
+.video-controls button {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.video-controls button:hover {
+    color: var(--color-accent);
+}
+
+.video-controls button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.video-controls svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.video-controls .video-play {
+    background: var(--color-primary);
+    color: var(--text-inverse);
+}
+
+.video-controls .video-play:hover {
+    background: var(--color-accent);
+    color: var(--text-inverse);
+}
+
+.video-controls .video-play svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* 與語言切換相同的膠囊造型 */
+.video-controls .video-speed {
+    width: 46px;
+    height: 24px;
+    margin-right: 2px;
+    border: 1px solid var(--border-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.video-controls .video-speed:hover {
+    border-color: var(--color-accent);
+}
+
+.video-time {
+    flex: none;
+    margin: 0 8px 0 4px;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.video-time b {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.video-rail {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    margin: 0 6px;
+}
+
+/* 左右內縮半個節點，讓刻度與節點中心對齊 */
+.video-ruler {
+    position: absolute;
+    inset: 0 7px;
     pointer-events: none;
 }
 
-.unmute-button svg {
-    width: 40px;
-    height: 40px;
-    color: white;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
-}
-
-/* 速度控制按鈕 */
-.speed-button {
+.video-ruler::before,
+.video-fill {
+    content: '';
     position: absolute;
-    bottom: 12px;
-    right: 12px;
-    background: rgba(0, 0, 0, 0.7);
-    color: white;
-    padding: 6px 12px;
-    border-radius: 4px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    z-index: 15;
-    transition: background 0.2s ease;
-    user-select: none;
+    left: 0;
+    top: 50%;
+    width: 100%;
 }
 
-.speed-button:hover {
-    background: rgba(0, 0, 0, 0.9);
+.video-ruler::before {
+    height: 1px;
+    margin-top: -0.5px;
+    background: #cbd5e1;
+}
+
+.video-fill {
+    height: 2px;
+    margin-top: -1px;
+    background: linear-gradient(to right, rgba(52, 152, 219, 0.25), rgba(52, 152, 219, 0.9));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    will-change: transform;
+}
+
+/* 與刻度尺同寬，translateX 的百分比就等於播放進度 */
+.video-node {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+}
+
+.video-node::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 50%;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border: 3px solid rgba(52, 152, 219, 0.2);
+    border-radius: 50%;
+    background: var(--color-accent) padding-box;
+    transition: box-shadow 0.2s ease;
+}
+
+.video-seek:hover + .video-ruler .video-node::before {
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+.video-seek:focus-visible + .video-ruler .video-node::before {
+    box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+.video-ruler i {
+    position: absolute;
+    top: 50%;
+    width: 1px;
+    height: 7px;
+    margin: -3.5px 0 0 -0.5px;
+    background: #94a3b8;
+}
+
+.video-ruler i.passed {
+    background: var(--color-accent);
+}
+
+.video-seek {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.video-seek:focus {
+    outline: none;
+}
+
+/* 原生節點只負責拖曳與鍵盤操作，畫面上看到的是 .video-node */
+.video-seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 28px;
+    background: transparent;
+}
+
+.video-seek::-moz-range-thumb {
+    width: 14px;
+    height: 28px;
+    border: 0;
+    background: transparent;
+}
+
+/* 窄版只留目前時間，把空間讓給時間軸 */
+@container (max-width: 340px) {
+    .video-time span {
+        display: none;
+    }
 }
 
 /* ==================== 照片載入優化 ==================== */
@@ -4059,10 +4262,6 @@ html[lang="de"] .stat-item {
     padding-bottom: var(--spacing-lg);
     margin-bottom: var(--spacing-lg);
     border-bottom: 1px solid var(--border-color);
-}
-
-.column-feature .video-wrapper {
-    box-shadow: var(--shadow-sm);
 }
 
 .column-feature .video-caption {
